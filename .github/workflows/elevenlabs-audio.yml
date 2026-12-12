@@ -1,0 +1,32 @@
+name: Generate ElevenLabs pronunciation audio
+
+'on':
+  push:
+    branches: [codex/elevenlabs-audio]
+    paths: [.github/workflows/elevenlabs-audio.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the lesson
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Generate the pronunciation models
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || 'cgSgspJ2msm6clMCkdW9' }}
+        run: python3 scripts/elevenlabs_audio.py
+      - name: Save the generated lesson
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dead-sea-elevenlabs
+          path: index.html
+          if-no-files-found: error
+          retention-days: 1
