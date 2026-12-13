@@ -186,9 +186,18 @@ function explore(){head('01 / EXPLORE','أين سنذهب اليوم؟','اضغ�
  <figure class="lesson-photo"><img src="${shoreSrc}" alt="صورة حقيقية لشاطئ البحر الميت والمياه خلفه" loading="lazy"><figcaption class="small muted">شاطئ البحر الميت · Mustang Joe / Wikimedia Commons (CC0)</figcaption></figure>
  <details class="details" id="field-photos"><summary>صور من البيئة والحياة البرية</summary><div class="field-photos"></div></details>
  <details class="details" id="video-details"><summary>فيديو قصير عن البحر الميت · 14 ثانية</summary>
+ <p>قبل المشاهدة، توقّع ما الذي يساعدك على الطفو في مياه البحر الميت. بعد المشاهدة، اشرح السبب لزميلك.</p>
  <video id="lesson-video" class="lesson-video" controls playsinline preload="none" aria-label="فيديو عن ملوحة البحر الميت والطفو فيه"></video>
  <p class="en" lang="en">Where are we? The Dead Sea is very salty. Why can you float? Very salty water helps you float. Try the question. Have you ever floated in the sea?</p>
- <p>أين نحن؟ مياه البحر الميت شديدة الملوحة. تساعد الملوحة على الطفو. هل سبق لك أن طفوت في البحر؟</p></details>`);document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>showPlace(+b.dataset.place));showPlace(mapTab);
+ <p>أين نحن؟ مياه البحر الميت شديدة الملوحة. تساعد الملوحة على الطفو. هل سبق لك أن طفوت في البحر؟</p>
+ <div class="card question-card" id="video-practice"></div></details>`);document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>showPlace(+b.dataset.place));showPlace(mapTab);
+ practice($('video-practice'),{
+  q:'Where would it be easier to float?',
+  a:['In very salty water','In fresh water','In both kinds of water equally'],
+  c:0,
+  why:'يساعد الماء شديد الملوحة على الطفو أكثر من الماء العذب. اشرح السبب لزميلك باستخدام كلمة salty.',
+  hint:'أعد قراءة الجملة التي تربط بين salty وfloat، ثم جرّب مرة أخرى.'
+ });
  $('field-photos').addEventListener('toggle',()=>{
   const details=$('field-photos'), root=details.querySelector('.field-photos');
   if(!details.open||root.hasChildNodes())return;
@@ -219,7 +228,13 @@ const orderWords=['Have','you','ever','seen','a gazelle?'];
 function order(){const bankOrder=shuffle([0,1,2,3,4]);head('06 / BUILD A QUESTION','مهندس الأسئلة','اضغط الكلمات بالترتيب، أو اسحبها إلى مساحة السؤال. اضغط الكلمة في السؤال لإعادتها.',`<div class="sentence" id="sentence" aria-label="مساحة ترتيب السؤال"></div><div class="bank" id="bank" aria-label="الكلمات المتاحة"></div><div class="row"><button class="primary" id="order-check">تحقّق من السؤال ✓</button><button class="secondary" id="order-reset">أعد الترتيب ↻</button><button class="listen" id="order-hint">💡 تلميح</button></div><div class="feedback" role="status" id="order-fb"></div><div class="notice mint"><b>تحدّث مع زميلك.</b> اختَر سؤالًا ووجّهه إلى زميلك، ثم تبادلا الدور. أجب حسب تجربتك، ويمكن أن تكون الإجابة «لا».<ul class="en" lang="en"><li>Have you ever swum in the sea of Gaza?</li><li>Have you ever picked olives?</li><li>Have you ever planted a tree at school?</li></ul>
  <form id="partner-task"><label for="partner-question">اكتب سؤالك الجديد بالإنجليزية</label>
  <div class="row"><input id="partner-question" dir="ltr" lang="en" maxlength="130" autocomplete="off" placeholder="Have you ever …?"><button class="secondary">راجع صيغة السؤال</button></div>
- <p class="small" id="partner-feedback" role="status"></p></form></div>`);$('partner-task').onsubmit=e=>{
+ <p class="small" id="partner-feedback" role="status"></p></form>
+ <details class="details"><summary>راجع مع زميلك قبل تبديل الأدوار</summary>
+ <ul>
+ <li>يبدأ السؤال بـ <bdi lang="en">Have you ever</bdi>، ثم يأتي التصريف الثالث، مثل <bdi lang="en">picked</bdi> أو <bdi lang="en">swum</bdi>.</li>
+ <li>يسأل السؤال عن تجربة مفهومة، وتنتهي صيغته المكتوبة بعلامة استفهام.</li>
+ <li>يجيب زميلك بـ <bdi lang="en">Yes, I have.</bdi> أو <bdi lang="en">No, I haven’t.</bdi>، ثم يطرح عليك سؤالًا من تجربته.</li>
+ </ul></details></div>`);$('partner-task').onsubmit=e=>{
   e.preventDefault();
   const question=$('partner-question').value.trim();
   const status=$('partner-feedback');
@@ -333,13 +348,14 @@ function guide(){
  <li>استخدم الخريطة والنصّين وحقيبة الكلمات، ثم اطلب من المتعلمين تطبيق المضارع التام في الحوار ونشاط الأزواج.</li>
  <li>في «انطق وقارن»، اسمع كل كلمة في أول محاولة طلبتها ثم قدّم تلميحًا محددًا، مثل إبراز المقطع المنبور. أعد الاستماع بعد التدريب لتقارن الأداء.</li>
  <li>التحدّي الكتابي من سبع نقاط. تُمنح شهادة إتقان عند ست نقاط فأكثر؛ ثم يظهر الإثراء. تعرض النتائج أيضًا مسار مراجعة بحسب المهارة.</li></ol>
- <h3>معيار النطق</h3><p>استخدم القائمة في وضع الاستماع المباشر. تُمنح نقطة لكل كلمة يمكن تمييزها من المحاولة، مع وضوح المقطع المنبور في الكلمات متعددة المقاطع. الهدف سبع كلمات من تسع. اذكر نقطة تحسّن واحدة وخطوة تدريب واحدة. تمرينا <bdi>floated / seen</bdi> و<bdi>palm / balm</bdi> للتغذية الراجعة النوعية خارج درجة الكلمات التسع.</p>
+ <h3>معيار النطق</h3><p>في محطة «انطق وقارن»، استمع إلى الكلمات التسع قبل تشغيل النماذج، ثم أعد الاستماع بعد التدريب. سجّل نقطة لكل كلمة مفهومة يظهر فيها النبر في موضعه عند تعدّد المقاطع. الهدف سبع كلمات من تسع في القياس البعدي. اذكر نقطة تحسّن وخطوة تدريب واحدة. تمارين الأصوات الإضافية خارج الدرجة.</p>
  <p>التسجيل مؤقت في ذاكرة الصفحة ويحتاج إلى إذن الميكروفون. يمكن استخدام الاستماع المباشر في الصف عند عدم توفر الميكروفون. تُحفظ علامات إكمال المقارنة والتقدّم محليًا، دون حفظ التسجيل أو اسم الشهادة.</p>
  <h3>مختبرات حيّة Living Labs</h3>
  <ul class="guide-list"><li><b>الاستخدام في سياق حقيقي</b> · يجرّب الطلبة المحطات على أجهزتهم المعتادة في الصف، ويختبر المعلّم نسخة HTML عند ضعف الاتصال.</li>
  <li><b>المشاركة والتصميم المشترك</b> · يقترح الطلبة أسئلة من حياتهم، من المدرسة إلى قطاف الزيتون. يختار المعلّم والطلبة أمثلة للدورة التالية ويراجعون صياغتها مع المطوّرة.</li>
  <li><b>التجريب والتقييم</b> · يقارن المعلّم عدد الكلمات المفهومة قبل التدريب وبعده، ويرصد صعوبات الوصول والتلميحات التي ساعدت، دون أسماء أو تسجيلات مشتركة.</li>
- <li><b>التحسين المتكرر</b> · تُراجع الملاحظات مع المشاركين وتُطبَّق التعديلات في GitHub ثم تُعاد تجربة المهمة نفسها. هذه خطة تشغيل تجريبية للورشة.</li></ul>
+ <li><b>التحسين المتكرر</b> · اختَر مع الطلبة تغييرًا واحدًا بناءً على الملاحظات، ثم وثّقه في GitHub وأعد المهمة نفسها في الدورة التالية.</li></ul>
+ <p><a href="https://github.com/ass11mm13-hue/Dead-sea-english-grade6/blob/main/docs/committee-living-labs.md" target="_blank" rel="noopener noreferrer">استجابة اللجنة وشواهد التحكيم ونموذج متابعة الورشة على GitHub</a></p>
  <h3>الوسائط والمصادر</h3>
  <p>الغلاف والإنفوجرافيك الأصليان مولّدان رقميًا. الإنفوجرافيك يوثّق تصميم المشروع الأول. الصورة الفوتوغرافية لشاطئ البحر الميت من <a href="https://commons.wikimedia.org/wiki/File:Shore_of_the_Dead_Sea_(53258647442).jpg" target="_blank" rel="noopener noreferrer">Mustang Joe عبر Wikimedia Commons</a> بترخيص <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>. تظهر حقوق صور عين فشخة والغزال واليربوع تحت الصور. الرسوم والفيديو صُمّما للدرس. النماذج الصوتية المضمّنة مولّدة باستخدام <bdi>${PRONUNCIATION_PROVIDER}</bdi>، ويمكن تشغيلها دون اتصال.</p>
  <div class="row"><button class="secondary" id="guide-infographic">عرض إنفوجرافيك المشروع</button><button class="secondary" id="download">تنزيل نسخة HTML</button></div>`);
@@ -385,7 +401,8 @@ function dialogue(){
   select.replaceChildren(new Option('اختيار تلقائي',''));
   for(const voice of voices)select.append(new Option(voice.name+' ('+voice.lang+')',voice.voiceURI));
   if(voices.some(v=>v.voiceURI===savedVoice))select.value=savedVoice;
-  selectedVoice=voices.find(v=>v.voiceURI===savedVoice)||voices.find(v=>female.test(v.name))||voices[0];
+  const american=voices.filter(v=>/^en[-_]US$/i.test(v.lang));
+  selectedVoice=voices.find(v=>v.voiceURI===savedVoice)||american.find(v=>female.test(v.name))||american[0]||voices.find(v=>female.test(v.name))||voices[0];
  }
  function halt(){
   playing=false;turn++;clearTimeout(timer);stopSpeech();
@@ -502,13 +519,15 @@ function pronunciation(){
  <audio id="pronunciation-recording" controls hidden aria-label="تشغيل تسجيل الطالب"></audio>
  <p class="small muted" id="pronunciation-status" role="status">${canRecord?'يُحذف التسجيل عند تبديل الكلمة أو مغادرة المحطة.':'استخدم تدريب الأزواج أو اطلب من المعلّم الاستماع مباشرة إذا لم يعمل الميكروفون.'}</p>
  <fieldset><legend>تحقّق بعد المقارنة</legend>
- <p>هل ظهرت الكلمة بوضوح؟ راجع التلميح، واستمع مرة أخرى إذا احتجت إلى ذلك.</p>
+ <p id="pronunciation-self-check"></p>
  <label><input type="checkbox" id="pronunciation-done"> استمعت إلى محاولتي أو قارنها معي زميل أو معلّم</label>
  </fieldset></div>
  <p id="pronunciation-count" class="small muted" aria-live="polite"></p>
- <details class="details"><summary>قائمة تقييم المعلّم</summary><p>في الاستماع المباشر ضع علامة لكل كلمة مفهومة، مع وضوح المقطع المنبور في الكلمات متعددة المقاطع. سبع كلمات من تسع تحقق الهدف. الحالة مؤقتة في هذه الصفحة.</p>
- <div class="oral-rubric">${vocab.map(v=>`<label lang="en"><input type="checkbox"> ${v.w}</label>`).join('')}</div>
- <p id="oral-score" role="status">0 من 9</p></details>`);
+ <details class="details"><summary>قائمة تقييم المعلّم قبل التدريب وبعده</summary>
+ <p>استمع إلى الكلمات نفسها في المحاولتين. علّم الكلمة إذا أمكن تمييزها وكان نبرها واضحًا عند تعدّد المقاطع. اختر «احسب المقارنة» بعد الاستماع إلى الكلمات التسع في كل محاولة. تبقى العلامات في هذه المحطة حتى مغادرتها.</p>
+ <fieldset><legend>قبل التدريب</legend><div class="oral-rubric">${vocab.map(v=>`<label lang="en"><input type="checkbox" name="oral-before"> ${v.w}</label>`).join('')}</div></fieldset>
+ <fieldset><legend>بعد التدريب</legend><div class="oral-rubric">${vocab.map(v=>`<label lang="en"><input type="checkbox" name="oral-after"> ${v.w}</label>`).join('')}</div></fieldset>
+ <button class="secondary" id="oral-compare">احسب المقارنة</button><p id="oral-score" role="status"></p></details>`);
  const status=$('pronunciation-status'),audio=$('pronunciation-recording'),mark=$('pronunciation-done'),record=$('pronunciation-record'),stop=$('pronunciation-stop');
  function showProgress(){
   const count=state.pronunciation.length;
@@ -532,6 +551,7 @@ function pronunciation(){
   const [stress,hint]=speechTips[index];
   $('pronunciation-title').textContent=stress;
   $('pronunciation-tip').textContent=hint;
+  $('pronunciation-self-check').textContent='استمع إلى محاولتك وراجع هذا التلميح: '+hint;
   mark.disabled=index>=9;mark.checked=includes('pronunciation',index);
   showProgress();
  }
@@ -597,9 +617,14 @@ function pronunciation(){
   else{state.pronunciation=state.pronunciation.filter(n=>n!==index);save();}
   showProgress();
  };
- document.querySelector('.oral-rubric').onchange=()=>{
-  const score=document.querySelectorAll('.oral-rubric input:checked').length;
-  $('oral-score').textContent=`${score} من 9${score>=7?' · تحقق هدف النطق':''}`;
+ const oralScore=$('oral-score');
+ document.querySelectorAll('.oral-rubric').forEach(group=>{
+  group.onchange=()=>{oralScore.textContent='';};
+ });
+ $('oral-compare').onclick=()=>{
+  const before=document.querySelectorAll('input[name="oral-before"]:checked').length;
+  const after=document.querySelectorAll('input[name="oral-after"]:checked').length;
+  oralScore.textContent=`قبل التدريب: ${before} من 9. بعد التدريب: ${after} من 9. ${after>=7?'تحقّق هدف النطق.':'اختر كلمة لم تتضح وجرّب تلميحًا واحدًا قبل إعادة المحاولة.'}`;
  };
  cleanup=()=>{active=false;discard();};
  draw();
