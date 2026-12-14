@@ -51,7 +51,7 @@ python3 scripts/elevenlabs_audio.py
 - صورة [غزال الجبل](https://commons.wikimedia.org/wiki/File:Gazella_gazella_1275707.jpg) لـ **Nasser Halaweh**، [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). صُغّرت الصورة وحُوّلت إلى WebP.
 - صورة [اليربوع المصري الصغير](https://commons.wikimedia.org/wiki/File:Lesser_Egyptian_Jerboa_(Jaculus_jaculus).jpg) لـ **Cliff**، [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). صُغّرت الصورة وحُوّلت إلى WebP.
 - استُخدمت أفكار تقديم مهمّة في البداية، وسؤال قصير بعد الفيديو مع تلميح عند الخطأ، ومعايير يراجعها الزميل بعد التدريب. أمثلة التطبيق وأسئلته ووسائطه مصمّمة لدرس البحر الميت. [درس Lulu للصف الرابع](https://lmstamal22-alt.github.io/amal-alagha/lulu.html?v=2#home)
-- الغلاف والإنفوجرافيك مواد مولّدة رقميًا من النسخة الأصلية للمشروع، وأعيد ضغطهما. الرسوم التخطيطية والأنشطة والفيديو مطوّرة للمشروع.
+- الغلاف مشهد تصويري مولّد يحاكي شاطئ البحر الميت وتشكّلات الملح. الإنفوجرافيك مولّد رقميًا ويوثّق تصميم المشروع الأول. الرسوم التخطيطية والأنشطة والفيديو مطوّرة للمشروع.
 - نماذج النطق المضمّنة مولّدة باستخدام [ElevenLabs](https://elevenlabs.io/). تعليق الفيديو مولّد باستخدام [CMU Flite](https://github.com/festvox/flite).
 
 ## اختبار سريع
