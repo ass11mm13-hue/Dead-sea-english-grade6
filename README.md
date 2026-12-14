@@ -51,7 +51,8 @@ python3 scripts/elevenlabs_audio.py
 - صورة [غزال الجبل](https://commons.wikimedia.org/wiki/File:Gazella_gazella_1275707.jpg) لـ **Nasser Halaweh**، [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). صُغّرت الصورة وحُوّلت إلى WebP.
 - صورة [اليربوع المصري الصغير](https://commons.wikimedia.org/wiki/File:Lesser_Egyptian_Jerboa_(Jaculus_jaculus).jpg) لـ **Cliff**، [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). صُغّرت الصورة وحُوّلت إلى WebP.
 - استُخدمت أفكار تقديم مهمّة في البداية، وسؤال قصير بعد الفيديو مع تلميح عند الخطأ، ومعايير يراجعها الزميل بعد التدريب. أمثلة التطبيق وأسئلته ووسائطه مصمّمة لدرس البحر الميت. [درس Lulu للصف الرابع](https://lmstamal22-alt.github.io/amal-alagha/lulu.html?v=2#home)
-- الغلاف مشهد تصويري مولّد يحاكي شاطئ البحر الميت وتشكّلات الملح. الإنفوجرافيك مولّد رقميًا ويوثّق تصميم المشروع الأول. الرسوم التخطيطية والأنشطة والفيديو مطوّرة للمشروع.
+- الغلاف ورسوم المحطات لوحات تعليمية مولّدة تحاكي بيئة الدرس. الإنفوجرافيك مولّد رقميًا ويوثّق تصميم المشروع الأول. الرسوم التخطيطية والأنشطة والفيديو مطوّرة للمشروع.
+- الخطوط المضمّنة للعناوين والنصوص مشتقّة من Noto Kufi Arabic وNoto Sans Arabic. نص رخصة SIL Open Font License 1.1 وإشعارات الحقوق مضمّنة مع الخطوط في ملف HTML. [مشروع Noto](https://github.com/notofonts/arabic)
 - نماذج النطق المضمّنة مولّدة باستخدام [ElevenLabs](https://elevenlabs.io/). تعليق الفيديو مولّد باستخدام [CMU Flite](https://github.com/festvox/flite).
 
 ## اختبار سريع
