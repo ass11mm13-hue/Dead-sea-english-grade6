@@ -6,6 +6,11 @@
 
 [رابط المشروع الرقمي للعرض](https://dead-sea-english-six-journey.jeninecoonse.chatgpt.site) · [نسخة GitHub Pages](https://ass11mm13-hue.github.io/Dead-sea-english-grade6/) · [استجابة اللجنة وشواهد التحكيم وخطة المختبرات الحيّة](docs/committee-living-labs.md)
 
+## ملفات التسليم
+
+- [عرض PowerPoint النهائي](docs/deliverables/dead-sea-presentation.pptx) يضم فيديو حوار تسنيم ونسمة في الشريحة الخامسة لتشغيله دون اتصال.
+- [ملف Word لبيانات المشروع](docs/deliverables/dead-sea-project.docx) يضم بطاقة المشروع وخطة المختبرات الحيّة وروابط التطبيق والمستودع.
+
 ## رحلة التعلّم
 
 1. **بداية المغامرة** تعرض النواتج وتهيئة اختيارية في المفردات والقواعد والنبر.
