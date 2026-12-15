@@ -1098,6 +1098,27 @@ body[data-view="lesson"] .landing-nav {
   display: none;
 }
 
+.station-complete:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-block-start: 16px;
+  padding: 12px 15px;
+  border: 1px solid #b9dcd3;
+  border-radius: 15px;
+  background: #edf8f4;
+  color: #1a594c;
+}
+
+.station-complete button {
+  max-width: 100%;
+  text-align: start;
+  --station: #176453;
+  --station-hover: #134d40;
+}
+
 .landing-nav {
   display: flex;
   align-items: center;
@@ -1258,7 +1279,12 @@ body[data-view="home"] .hero-learning .objectives li:last-child {
 </nav>
 <button class="lesson-home-link" id="lesson-home" type="button">الصفحة الرئيسية</button>
 <div class="top-tools"><span class="chip" id="stars" dir="ltr" aria-label="نجوم إكمال التدريب" title="نجوم إكمال التدريب">⭐ 0 / 5</span><button class="icon-btn" id="font" dir="ltr" aria-pressed="false" aria-label="تكبير الخط">A+</button><button class="icon-btn" id="guide">دليل المعلّم</button><label class="language-picker"><span>لغة الموقع</span><select id="site-language" aria-label="لغة العرض"><option value="en" lang="en">English</option><option value="ar" lang="ar" dir="rtl" data-keep-language>العربية</option></select></label></div></header>
-<div class="workspace"><aside class="sidebar"><div class="eyebrow">خريطة رحلتك</div><nav id="nav" aria-label="محطات التعلّم"></nav><div class="passport"><div class="passport-label"><b>جواز المستكشف</b><span id="progress-label" dir="ltr">0 / 10</span></div><div class="meter" role="progressbar" id="progress" aria-label="المحطات التعليمية المكتملة" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="bar"></i></div><p class="tiny muted" style="margin:10px 0 0">كل محطة مكتملة تقرّبك من نهاية الرحلة.</p></div><div class="sidebar-note">🧭 الخطأ بداية اكتشاف!<br>جرّب، اقرأ التلميح، ثم حاول مجددًا.</div></aside><div><div class="breadcrumbs"><span id="crumb">رحلتك تبدأ هنا</span><span class="en">English for Palestine · 6B</span></div><main id="main" tabindex="-1" class="panel" aria-label="محتوى المحطة"></main><div class="footnav"><button class="secondary" id="prev">→ السابق</button><span class="tiny muted" id="counter" dir="ltr"></span><button class="primary" id="next">التالي ←</button></div><div id="status" class="status" role="status" aria-live="polite"></div></div></div></div>
+<div class="workspace"><aside class="sidebar"><div class="eyebrow">خريطة رحلتك</div><nav id="nav" aria-label="محطات التعلّم"></nav><div class="passport"><div class="passport-label"><b>جواز المستكشف</b><span id="progress-label" dir="ltr">0 / 10</span></div><div class="meter" role="progressbar" id="progress" aria-label="المحطات التعليمية المكتملة" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="bar"></i></div><p class="tiny muted" style="margin:10px 0 0">كل محطة مكتملة تقرّبك من نهاية الرحلة.</p></div><div class="sidebar-note">🧭 الخطأ بداية اكتشاف!<br>جرّب، اقرأ التلميح، ثم حاول مجددًا.</div></aside><div><div class="breadcrumbs"><span id="crumb">رحلتك تبدأ هنا</span><span class="en">English for Palestine · 6B</span></div><main id="main" tabindex="-1" class="panel" aria-label="محتوى المحطة"></main>
+<div class="station-complete" id="station-complete" hidden>
+ <strong id="station-complete-label"></strong>
+ <button type="button" class="primary" id="activity-next"></button>
+</div>
+<div class="footnav"><button class="secondary" id="prev">→ السابق</button><span class="tiny muted" id="counter" dir="ltr"></span><button class="primary" id="next">التالي ←</button></div><div id="status" class="status" role="status" aria-live="polite"></div></div></div></div>
 <footer class="footer"><span>إعداد الطالبة: أسماء محمد خضر منصور | إشراف الأستاذ الدكتور الفاضل: مجدي عقل</span><span>مغامرة تعليمية للصف السادس • درس A visit to the Dead Sea من الوحدة الأولى</span><span>تقدّمك يُحفظ على هذا الجهاز فقط. <button id="reset" style="text-decoration:underline;font-size:11px">بدء رحلة جديدة</button></span></footer><div id="modal" hidden></div>
 <script>
 'use strict';
@@ -1365,7 +1391,16 @@ function updateChrome(){
  $('crumb').textContent=stations[page];
  $('counter').textContent=`${step+1} / ${route.length}`;
  $('prev').disabled=step===0;
- $('next').disabled=step===route.length-1;
+ const nextStation=route[step+1], finished=page!==0&&includes('done',page);
+ $('next').disabled=nextStation===undefined;
+ $('next').hidden=finished;
+ $('station-complete').hidden=!finished;
+ if(finished){
+  $('station-complete-label').textContent=nextStation===undefined?'أكملت التحدّي':'أكملت هذه المحطة';
+  const action=$('activity-next');
+  action.textContent=nextStation===undefined?'العودة إلى الصفحة الرئيسية':`الخطوة التالية: ${stations[nextStation]}`;
+  action.onclick=nextStation===undefined?returnHome:()=>go(nextStation);
+ }
  document.body.classList.toggle('large',state.large);
  $('font').setAttribute('aria-pressed',String(state.large));
 }
@@ -2011,6 +2046,10 @@ function pronunciation(){
  draw();
 }
 const englishCopy={
+ "الخطوة التالية: {0}":"Next step: {0}",
+ "أكملت هذه المحطة":"Station complete",
+ "أكملت التحدّي":"Challenge complete",
+ "العودة إلى الصفحة الرئيسية":"Back to home",
  "خطوات الرحلة":"Journey steps",
  "استكشف المكان":"Explore the area",
  "تدرّب على النطق":"Practise pronunciation",
@@ -2564,12 +2603,13 @@ function initLocale(){
 }
 
 function render(){[home,explore,words,matching,reading,grammar,order,listening,quiz,dialogue,pronunciation][page]();}
-$('lesson-home').onclick=()=>{
+function returnHome(){
  const url=new URL(location.href);
  url.searchParams.delete('lesson');
  if(url.href!==location.href)history.replaceState(null,'',url);
  go(0);
-};
+}
+$('lesson-home').onclick=returnHome;
 $('prev').onclick=()=>go(route[route.indexOf(page)-1]);
 $('next').onclick=()=>go(route[route.indexOf(page)+1]);
 $('guide').onclick=guide;
