@@ -2230,6 +2230,7 @@ $('reset').onclick=()=>{
  $('reset-confirm').onclick=()=>{closeDialog();state=fresh();save();readTab=grammarTab=listenTab=mapTab=0;go(0);};
  $('reset-cancel').onclick=closeDialog;
 };
-go(page,false);
+const openPresentPerfect=new URLSearchParams(location.search).get('lesson')==='present-perfect';
+go(openPresentPerfect?5:page,openPresentPerfect);
 initLocale();
 </script></body></html>
