@@ -566,6 +566,48 @@ select:focus-visible, summary:focus-visible {
   gap: 12px 16px;
 }
 
+.journey-preview {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1.3vw, 16px);
+  max-width: 430px;
+  margin: 1px 0 3px;
+  padding: 0;
+  list-style: none;
+  color: #e0edf5;
+  font-size: clamp(12px, 1.2vw, 14px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.journey-preview li {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid #7c9aab;
+}
+
+.journey-step-number {
+  color: #ffd88e;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1020px) {
+  .journey-preview {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding-block-start: 7px;
+    border-block-start: 1px solid #7c9aab;
+  }
+
+  .journey-preview li {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
 .teacher-card {
   display: flex;
   align-items: center;
@@ -1370,6 +1412,11 @@ function home(){
  <p class="hero-mission">استكشف البحر الميت، وتدرّب على النطق، واستخدم الإنجليزية لتسأل عن تجربة من حياتك.</p>
  <div class="hero-actions">
  <button class="primary" id="start">${any?'تابع الرحلة':'ابدأ الرحلة'} <span aria-hidden="true">←</span></button>
+ <ol class="journey-preview" role="list" aria-label="خطوات الرحلة">
+  <li><span class="journey-step-number" aria-hidden="true">1</span><span>استكشف المكان</span></li>
+  <li><span class="journey-step-number" aria-hidden="true">2</span><span>تدرّب على النطق</span></li>
+  <li><span class="journey-step-number" aria-hidden="true">3</span><span>جرّب التحدّي</span></li>
+ </ol>
  <div class="teacher-card">
   <img src="${teacherPortrait}" alt="" width="160" height="180">
   <div class="teacher-card-copy">
@@ -1964,6 +2011,10 @@ function pronunciation(){
  draw();
 }
 const englishCopy={
+ "خطوات الرحلة":"Journey steps",
+ "استكشف المكان":"Explore the area",
+ "تدرّب على النطق":"Practise pronunciation",
+ "جرّب التحدّي":"Try the challenge",
  "انتقل إلى المحتوى":"Skip to content",
  "روابط الصفحة الرئيسية":"Home page links",
  "الأنشطة":"Activities",
