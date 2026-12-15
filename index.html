@@ -740,6 +740,19 @@ select:focus-visible, summary:focus-visible {
   background: var(--ink);
 }
 
+.lesson-video-tools {
+  margin-block-start: 12px;
+}
+
+.lesson-video-transcript {
+  margin-block-end: 0;
+}
+
+.lesson-video-transcript li + li {
+  margin-block-start: .5rem;
+}
+
+.dialogue-preview video[hidden],
 .dialogue-preview p:empty {
   display: none;
 }
@@ -906,6 +919,16 @@ body.large .hero-learning .objectives, body.large .hero-mission {
   }
 }
 
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #203f96;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 #site-language {
   padding: 7px 9px;
   margin: 0;
@@ -948,7 +971,7 @@ html[dir="ltr"] .feature-arrow {
 }
 </style></head>
 <body><a href="#main" class="skip">انتقل إلى النشاط</a>
-<div class="container"><header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true">≋</div><div><div class="brand-title">مستكشفو البحر الميت</div><div class="brand-sub">اللغة الإنجليزية · الصف السادس</div></div></div><div class="top-tools"><span class="chip" id="stars" dir="ltr" aria-label="نجوم إكمال التدريب" title="نجوم إكمال التدريب">⭐ 0 / 5</span><button class="icon-btn" id="font" dir="ltr" aria-pressed="false" aria-label="تكبير الخط">A+</button><button class="icon-btn" id="guide">دليل المعلّم</button><select id="site-language" aria-label="لغة العرض"><option value="en" lang="en">English</option><option value="ar" lang="ar" dir="rtl" data-keep-language>العربية</option></select></div></header>
+<div class="container"><header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true">≋</div><div><div class="brand-title">مستكشفو البحر الميت</div><div class="brand-sub">اللغة الإنجليزية · الصف السادس</div></div></div><div class="top-tools"><span class="chip" id="stars" dir="ltr" aria-label="نجوم إكمال التدريب" title="نجوم إكمال التدريب">⭐ 0 / 5</span><button class="icon-btn" id="font" dir="ltr" aria-pressed="false" aria-label="تكبير الخط">A+</button><button class="icon-btn" id="guide">دليل المعلّم</button><label class="language-picker"><span>لغة الموقع</span><select id="site-language" aria-label="لغة العرض"><option value="en" lang="en">English</option><option value="ar" lang="ar" dir="rtl" data-keep-language>العربية</option></select></label></div></header>
 <div class="workspace"><aside class="sidebar"><div class="eyebrow">خريطة رحلتك</div><nav id="nav" aria-label="محطات التعلّم"></nav><div class="passport"><div class="passport-label"><b>جواز المستكشف</b><span id="progress-label" dir="ltr">0 / 10</span></div><div class="meter" role="progressbar" id="progress" aria-label="المحطات التعليمية المكتملة" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="bar"></i></div><p class="tiny muted" style="margin:10px 0 0">كل محطة مكتملة تقرّبك من نهاية الرحلة.</p></div><div class="sidebar-note">🧭 الخطأ بداية اكتشاف!<br>جرّب، اقرأ التلميح، ثم حاول مجددًا.</div></aside><div><div class="breadcrumbs"><span id="crumb">رحلتك تبدأ هنا</span><span class="en">English for Palestine · 6B</span></div><main id="main" tabindex="-1" class="panel" aria-label="محتوى المحطة"></main><div class="footnav"><button class="secondary" id="prev">→ السابق</button><span class="tiny muted" id="counter" dir="ltr"></span><button class="primary" id="next">التالي ←</button></div><div id="status" class="status" role="status" aria-live="polite"></div></div></div></div>
 <footer class="footer"><span>إعداد الطالبة: أسماء محمد خضر منصور | إشراف الأستاذ الدكتور الفاضل: مجدي عقل</span><span>مغامرة تعليمية للصف السادس • درس A visit to the Dead Sea من الوحدة الأولى</span><span>تقدّمك يُحفظ على هذا الجهاز فقط. <button id="reset" style="text-decoration:underline;font-size:11px">بدء رحلة جديدة</button></span></footer><div id="modal" hidden></div>
 <script>
@@ -1178,7 +1201,62 @@ function practice(root,q,{done=false,onCorrect=()=>{},onChange=()=>{}}={}){let s
 check.onclick=()=>{if(selected===null)return feedback(fb,'info','اختَر أولًا','اضغط إجابة، ثم اضغط تحقّق.');if(selected===q.c){solved=true;showSolved();onCorrect();}else{displayed.get(selected).classList.add('incorrect');feedback(fb,'hint','محاولة مفيدة. لنفكّر معًا',q.hints?.[selected]||q.hint||'راجع المثال، ثم اختر إجابة جديدة.');selected=null;opts.querySelectorAll('button').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false');});}};root.querySelector('.hint-btn').onclick=()=>feedback(fb,'info','تلميح صغير 💡',q.hint||'اقرأ النص أو المثال من جديد وابحث عن الكلمة التي تساعدك.');if(done)showSolved();}
 function reading(){const r=readings[readTab];head('04 / READ & DISCOVER','اقرأ، تخيّل، ثم اكتشف','نصّان قصيران. استمع، اقرأ، ثم أجب عن سؤال كل نص.',`<div class="tabbar">${readings.map((r,i)=>`<button class="tab ${readTab===i?'active':''}" data-read="${i}" aria-pressed="${readTab===i}">${i+1}. ${r.title} ${includes('reading',i)?'✓':''}</button>`).join('')}</div><div class="reading en" lang="en">${r.text.replace(/salty|float|oasis|spring/g,m=>'<mark>'+m+'</mark>')}</div><details class="details"><summary>اقرأ المعنى بالعربية</summary><p lang="ar" dir="rtl" data-keep-language>${r.ar}</p></details><div id="reading-practice"></div>`,r.text);document.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{stopSpeech();readTab=+b.dataset.read;reading()});practice($('reading-practice'),r.q,{done:includes('reading',readTab),onCorrect:()=>{remember('reading',readTab);if(state.reading.length===2){complete(4);award(1);}const b=document.querySelector(`[data-read="${readTab}"]`);if(!b.textContent.includes('✓'))b.append(' ✓');}});}
 const grammarQs=[{q:'Have you ever _____ a gazelle?',a:['see','saw','seen'],c:2,why:'أحسنت! بعد Have you ever نستخدم التصريف الثالث: seen، وليس see أو saw.',hint:'see → saw → seen. نحتاج الشكل الثالث.',hints:['see هو الشكل الأساسي. نحتاج التصريف الثالث بعد Have you ever.','saw هو الماضي البسيط. راجع الأشكال: see → saw → seen.','']},{q:'Have you ever been to the Dead Sea?',a:['Yes, I do.','Yes, I have.','Yes, I am.'],c:1,why:'صحيح! السؤال يبدأ بـ Have، لذلك الإجابة القصيرة: Yes, I have. ويمكن النفي: No, I haven’t.',hint:'انتبه للكلمة التي يبدأ بها السؤال: Have.',hints:['do يناسب سؤالًا يبدأ بـ Do، لكن سؤالنا يبدأ بـ Have.','','am نستخدمها مع I am. هنا نجيب عن Have you…? باستخدام have.']}];
-function grammar(){head('05 / LANGUAGE LAB','هل سبق لك أن…؟','نسأل عن تجربة في حياتنا دون تحديد وقت حدوثها باستخدام المضارع التام.',`<div class="formula" aria-label="Have plus you plus ever plus past participle"><span>Have</span><span>you</span><span>ever</span><span>past participle … ?</span></div><div class="small muted">past participle يعني التصريف الثالث للفعل:</div><div class="example en"><b>be → been</b><span>Have you ever <b>been</b> to the Dead Sea?</span></div><div class="example en"><b>see → seen</b><span>Have you ever <b>seen</b> a gazelle?</span></div><div class="example en"><b>float → floated</b><span>Have you ever <b>floated</b> in the sea?</span></div><div class="notice mint"><span class="en" style="display:block;text-align:center"><b>Yes, I have.</b> &nbsp; / &nbsp; <b>No, I haven’t.</b></span></div><div class="tabbar">${['اختر الفعل','اختر الإجابة القصيرة'].map((t,i)=>`<button class="tab ${grammarTab===i?'active':''}" data-grammar="${i}" aria-pressed="${grammarTab===i}">${t} ${includes('grammar',i)?'✓':''}</button>`).join('')}</div><div id="grammar-practice"></div>`,'Have you ever been to the Dead Sea? Yes, I have. Have you ever seen a gazelle? No, I have not.');document.querySelectorAll('[data-grammar]').forEach(b=>b.onclick=()=>{grammarTab=+b.dataset.grammar;grammar()});practice($('grammar-practice'),grammarQs[grammarTab],{done:includes('grammar',grammarTab),onCorrect:()=>{remember('grammar',grammarTab);if(state.grammar.length===2){complete(5);award(2);}const b=document.querySelector(`[data-grammar="${grammarTab}"]`);if(!b.textContent.includes('✓'))b.append(' ✓');}});}
+function bindArabicCaptions(video,track,button){
+ function reflect(){button.setAttribute('aria-pressed',String(track.track.mode==='showing'));}
+ button.onclick=()=>{
+  const show=track.track.mode!=='showing';
+  if(show)for(const other of video.textTracks)other.mode='disabled';
+  track.track.mode=show?'showing':'disabled';
+  reflect();
+ };
+ video.textTracks.addEventListener('change',reflect);
+ reflect();
+}
+
+function presentPerfectVideo(){
+ const video=$('grammar-video'),status=$('grammar-video-status'),button=$('grammar-video-translation');
+ if(location.protocol==='file:'){
+  video.hidden=true;
+  button.hidden=true;
+  status.textContent='افتح الموقع المنشور لتشغيل الفيديو. نص الفيديو متاح هنا.';
+  return;
+ }
+ bindArabicCaptions(video,$('grammar-video-ar'),button);
+ video.addEventListener('play',stopSpeech);
+ video.addEventListener('error',()=>{
+  status.textContent='تعذّر تحميل الفيديو. يمكنك قراءة نص الفيديو ومتابعة التدريب.';
+ });
+ $('section-listen').addEventListener('click',()=>video.pause());
+ cleanup=()=>video.pause();
+}
+
+function grammar(){head('05 / LANGUAGE LAB','هل سبق لك أن…؟','نسأل عن تجربة في حياتنا دون تحديد وقت حدوثها باستخدام المضارع التام.',`<section class="details dialogue-preview" aria-labelledby="grammar-video-title">
+ <h3 id="grammar-video-title">شاهد كيف نركّب المضارع التام</h3>
+ <video id="grammar-video" controls playsinline preload="none" aria-labelledby="grammar-video-title" ${location.protocol==='file:'?'':'src="media/present-perfect.mp4" poster="media/present-perfect.webp"'}>
+  ${location.protocol==='file:'?'':`<track kind="captions" src="media/present-perfect.en.vtt" srclang="en" label="English">
+  <track id="grammar-video-ar" kind="subtitles" src="media/present-perfect.ar.vtt" srclang="ar" label="العربية">`}
+ </video>
+ <div class="row lesson-video-tools"><button type="button" class="secondary" id="grammar-video-translation" aria-pressed="false">ترجمة الفيديو بالعربية</button></div>
+ <p class="small" id="grammar-video-status" role="status"></p>
+ <details class="details lesson-video-transcript">
+  <summary>اقرأ نص الفيديو</summary>
+  <ol lang="en" dir="ltr" class="only-en"><li>Have you ever floated in the Dead Sea? Use the present perfect to ask about an experience.</li><li>The pattern is: subject, have or has, and the past participle. The past participle is the third form of the verb.</li><li>Use have with I, you, we, and they. Use has with he, she, and it.</li><li>For example: I have floated in the Dead Sea. Nesma has seen a gazelle. Seen is the third form of see.</li><li>To ask a friend, start with: Have you ever? Then add the third form. Have you ever seen a gazelle?</li><li>Which word completes the question: see, saw, or seen?</li><li>Seen! Now ask a classmate your own question.</li></ol>
+  <ol lang="ar" dir="rtl" data-keep-language class="only-ar"><li>هل سبق لك أن طفوت في البحر الميت؟ نستخدم المضارع التام للسؤال عن تجربة.</li><li>التركيب: الفاعل، ثم have أو has، ثم التصريف الثالث للفعل.</li><li>نستخدم have مع I وyou وwe وthey. ونستخدم has مع he وshe وit.</li><li>مثلًا: لقد طفوت في البحر الميت. ورأت نسمة غزالًا. كلمة seen هي التصريف الثالث للفعل see.</li><li>لتسأل صديقك، ابدأ بـ Have you ever، ثم أضف التصريف الثالث. هل سبق لك أن رأيت غزالًا؟</li><li>أي كلمة تُكمل السؤال: see أم saw أم seen؟</li><li>الإجابة: seen! الآن اسأل زميلك سؤالًا من عندك.</li></ol>
+ </details>
+ </section>
+ <div class="formula" aria-label="Have plus you plus ever plus past participle"><span>Have</span><span>you</span><span>ever</span><span>past participle … ?</span></div><div class="small muted">past participle يعني التصريف الثالث للفعل:</div><div class="example en"><b>be → been</b><span>Have you ever <b>been</b> to the Dead Sea?</span></div><div class="example en"><b>see → seen</b><span>Have you ever <b>seen</b> a gazelle?</span></div><div class="example en"><b>float → floated</b><span>Have you ever <b>floated</b> in the sea?</span></div><div class="notice mint"><span class="en" style="display:block;text-align:center"><b>Yes, I have.</b> &nbsp; / &nbsp; <b>No, I haven’t.</b></span></div><div class="tabbar">${['اختر الفعل','اختر الإجابة القصيرة'].map((t,i)=>`<button class="tab ${grammarTab===i?'active':''}" data-grammar="${i}" aria-pressed="${grammarTab===i}">${t} ${includes('grammar',i)?'✓':''}</button>`).join('')}</div><div id="grammar-practice"></div>`,'Have you ever been to the Dead Sea? Yes, I have. Have you ever seen a gazelle? No, I have not.');presentPerfectVideo();
+ const tabs=document.querySelectorAll('[data-grammar]');
+ function showPractice(){
+  tabs.forEach(tab=>{
+   const active=+tab.dataset.grammar===grammarTab;
+   tab.classList.toggle('active',active);
+   tab.setAttribute('aria-pressed',String(active));
+  });
+  practice($('grammar-practice'),grammarQs[grammarTab],{done:includes('grammar',grammarTab),onCorrect:()=>{remember('grammar',grammarTab);if(state.grammar.length===2){complete(5);award(2);}const b=document.querySelector(`[data-grammar="${grammarTab}"]`);if(!b.textContent.includes('✓'))b.append(' ✓');}});
+ }
+ tabs.forEach(tab=>tab.onclick=()=>{grammarTab=+tab.dataset.grammar;showPractice();});
+ showPractice();
+}
 const orderWords=['Have','you','ever','seen','a gazelle?'];
 function order(){const bankOrder=shuffle([0,1,2,3,4]);head('06 / BUILD A QUESTION','مهندس الأسئلة','اضغط الكلمات بالترتيب، أو اسحبها إلى مساحة السؤال. اضغط الكلمة في السؤال لإعادتها.',`<div class="sentence" id="sentence" aria-label="مساحة ترتيب السؤال" data-empty-label="اضغط الكلمات بالترتيب لتضعها هنا"></div><div class="bank" id="bank" aria-label="الكلمات المتاحة"></div><div class="row"><button class="primary" id="order-check">تحقّق من السؤال ✓</button><button class="secondary" id="order-reset">أعد الترتيب ↻</button><button class="listen" id="order-hint">💡 تلميح</button></div><div class="feedback" role="status" id="order-fb"></div><div class="notice mint"><b>تحدّث مع زميلك.</b> اختَر سؤالًا ووجّهه إلى زميلك، ثم تبادلا الدور. أجب حسب تجربتك، ويمكن أن تكون الإجابة «لا».<ul class="en" lang="en"><li>Have you ever swum in the sea of Gaza?</li><li>Have you ever picked olives?</li><li>Have you ever planted a tree at school?</li></ul>
  <form id="partner-task"><label for="partner-question">اكتب سؤالك الجديد بالإنجليزية</label>
@@ -1352,6 +1430,7 @@ function dialogue(){
  <details class="details dialogue-preview" id="dialogue-preview">
  <summary>شاهد فيديو الحوار بالإنجليزية</summary>
  <video id="dialogue-video" controls playsinline preload="none" poster="${stationArt[9]}" aria-label="فيديو حوار تسنيم ونسمة عند البحر الميت"><track id="dialogue-video-ar" kind="subtitles" srclang="ar" label="العربية"></video>
+ <div class="row lesson-video-tools"><button type="button" class="secondary" id="dialogue-video-translation" aria-pressed="false">ترجمة الفيديو بالعربية</button></div>
  <p class="small muted">يعرض الفيديو الحوار كاملًا. أجب عن السؤالين في المشاهد التفاعلية أسفل الفيديو.</p>
  <p id="dialogue-video-status" class="small" role="status"></p>
  </details>
@@ -1363,6 +1442,8 @@ function dialogue(){
  <div id="dialogue-question" class="card question-card" hidden></div><p class="small" id="dialogue-note" role="status"></p>`);
  const speakers=[$('student-tasneem'),$('student-nesma')];
  const preview=$('dialogue-preview'),video=$('dialogue-video'),videoStatus=$('dialogue-video-status'),captions=$('dialogue-video-ar');
+ const videoTranslation=$('dialogue-video-translation');
+ bindArabicCaptions(video,captions,videoTranslation);
  function halt(){
   playing=false;turn++;
   audio.onended=null;
@@ -1427,6 +1508,7 @@ function dialogue(){
   if(!preview.open){video.pause();return;}
   if(location.protocol==='file:'){
    video.hidden=true;
+   videoTranslation.hidden=true;
    videoStatus.textContent='افتح التطبيق المنشور لمشاهدة الفيديو. يمكنك تشغيل المشاهد التفاعلية وأصواتها من هذه النسخة.';
    return;
   }
@@ -1602,6 +1684,12 @@ function pronunciation(){
  draw();
 }
 const englishCopy={
+ "لغة الموقع":"Site language",
+ "شاهد كيف نركّب المضارع التام":"Watch: How to build the present perfect",
+ "ترجمة الفيديو بالعربية":"Arabic video subtitles",
+ "اقرأ نص الفيديو":"Read the video transcript",
+ "افتح الموقع المنشور لتشغيل الفيديو. نص الفيديو متاح هنا.":"Open the published site to play the video. The transcript is available here.",
+ "تعذّر تحميل الفيديو. يمكنك قراءة نص الفيديو ومتابعة التدريب.":"The video could not load. Read the transcript and continue practising.",
  "في محطة «انطق وقارن»، استمع إلى الكلمات التسع قبل تشغيل النماذج، ثم أعد الاستماع بعد التدريب. سجّل نقطة لكل كلمة مفهومة يظهر فيها النبر في موضعه عند تعدّد المقاطع. الهدف سبع كلمات من تسع في القياس البعدي. اذكر نقطة تحسّن وخطوة تدريب واحدة. تمارين الأصوات الإضافية خارج الدرجة.":"In “Speak and Compare,” listen to the nine words before playing the models and again after practice. Award one point for each intelligible word with clear stress when it has more than one syllable. The target after practice is seven out of nine. Name one improvement and one next step. Extra sound exercises are unscored.",
  "استمع إلى الكلمات نفسها في المحاولتين. علّم الكلمة إذا أمكن تمييزها وكان نبرها واضحًا عند تعدّد المقاطع. اختر «احسب المقارنة» بعد الاستماع إلى الكلمات التسع في كل محاولة. تبقى العلامات في هذه المحطة حتى مغادرتها.":"Listen to the same words on both attempts. Check a word if you can recognize it and hear clear stress when it has more than one syllable. Select “Compare scores” after you have heard all nine words in both attempts. The checks reset when you leave the station.",
  "التسجيل مؤقت في ذاكرة الصفحة ويحتاج إلى إذن الميكروفون. يمكن استخدام الاستماع المباشر في الصف عند عدم توفر الميكروفون. تُحفظ علامات إكمال المقارنة والتقدّم محليًا، دون حفظ التسجيل أو اسم الشهادة.":"Recordings are temporary and require microphone permission. Learners can compare their pronunciation in person if they do not have a microphone. Practice checkmarks and progress stay on the device; recordings and certificate names are not saved.",
