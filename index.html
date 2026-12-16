@@ -1180,7 +1180,7 @@ body[data-view="home"] #main {
   display: grid;
   place-items: center;
   overflow: hidden;
-  min-height: clamp(435px, 55vw, 615px);
+  min-height: clamp(435px, 39vw, 540px);
   padding: clamp(30px, 6vw, 88px) clamp(14px, 4vw, 58px);
   border-radius: 28px;
   background: #123654;
@@ -1200,7 +1200,7 @@ body[data-view="home"] #main {
 .expedition-hero img {
   z-index: -2;
   object-fit: cover;
-  object-position: center 55%;
+  object-position: 12% center;
 }
 
 .expedition-hero::after {
@@ -1217,6 +1217,7 @@ body[data-view="home"] #main {
   inset-block-end: clamp(18px, 3vw, 35px);
   color: #213b54;
   text-align: start;
+  padding: 9px 12px;
   box-shadow: 0 8px 24px #112b4863;
 }
 
@@ -1224,8 +1225,9 @@ body[data-view="home"] #main {
   position: static;
   z-index: auto;
   object-position: center;
-  width: 48px;
-  height: 53px;
+  width: clamp(64px, 7vw, 84px);
+  height: auto;
+  aspect-ratio: 8 / 9;
 }
 
 .expedition-hero h1 {
@@ -1508,9 +1510,12 @@ body[data-view="home"] #main {
   }
 
   .expedition-hero img {
-    object-position: 62% 55%;
+    object-position: 5% center;
   }
 
+}
+
+@media (max-width: 900px) {
   .expedition-host {
     position: relative;
     inset: auto;
@@ -1708,10 +1713,10 @@ function home(){
  const any=state.page!==0||state.done.length||state.words.length||state.quiz.answers.length;
  $('content').className='hero';
  $('content').innerHTML=`<section class="expedition-hero" aria-labelledby="expedition-title">
- <img id="expedition-image" src="${lessonImage('dead-sea-map-hero.webp',coverSrc)}" alt="" fetchpriority="high" width="1600" height="900">
+ <img id="expedition-image" src="${lessonImage('dead-sea-shore-hero.webp',coverSrc)}" alt="" fetchpriority="high" width="1700" height="567">
  <div>
-  <h1 id="expedition-title">مستكشفو البحر الميت</h1>
-  <p class="expedition-subtitle">مغامرة باللغة الإنجليزية للصف السادس – زيارة إلى البحر الميت</p>
+  <h1 id="expedition-title">زيارة إلى البحر الميت</h1>
+  <p class="expedition-subtitle">مغامرة باللغة الإنجليزية للصف السادس</p>
   <div class="expedition-actions">
    <button type="button" class="primary" id="start">${any?'تابع رحلتك':'ابدأ رحلتك'}</button>
    <a href="#journey-map-title">اكتشف الخريطة</a>
@@ -2348,7 +2353,8 @@ const englishCopy={
  "رحلة رانيا إلى البحر الميت":"Rania’s Visit to the Dead Sea",
  "تذكّر معنى float. ابحث عن الكلمة في النص.":"Think of the meaning of float. Look for the word in the text.",
  "خريطة الرحلة":"Your Journey Map",
- "مغامرة باللغة الإنجليزية للصف السادس – زيارة إلى البحر الميت":"English Adventure for Grade 6 - A Visit to the Dead Sea",
+ "زيارة إلى البحر الميت":"A Visit to the Dead Sea",
+ "مغامرة باللغة الإنجليزية للصف السادس":"English Adventure for Grade 6",
  "ابدأ رحلتك":"Start Your Adventure",
  "تابع رحلتك":"Continue Your Adventure",
  "اكتشف الخريطة":"Explore the Map",
