@@ -2096,10 +2096,9 @@ function dialogue(){
  const audio=new Audio();
  head('CONVERSATION','حوار تسنيم ونسمة','استمع إلى الحوار أو اقرأه، ثم أجب عن سؤالين حتى تصل إلى المشهد الأخير.',`
  <details class="details dialogue-preview" id="dialogue-preview">
- <summary>شاهد فيديو الحوار بالإنجليزية</summary>
- <video id="dialogue-video" controls playsinline preload="none" poster="${lessonImage('tasneem-nesma-palestinian.webp',stationArt[9])}" aria-label="فيديو حوار تسنيم ونسمة عند البحر الميت"><track id="dialogue-video-ar" kind="subtitles" srclang="ar" label="العربية"></video>
- <div class="row lesson-video-tools"><button type="button" class="secondary" id="dialogue-video-translation" aria-pressed="false">ترجمة الفيديو بالعربية</button></div>
- <p class="small muted">يعرض الفيديو الحوار كاملًا. أجب عن السؤالين في المشاهد التفاعلية أسفل الفيديو.</p>
+ <summary>شاهد فيديو الحوار مع ترجمة عربية</summary>
+ <video id="dialogue-video" controls playsinline preload="none" poster="${lessonImage('tasneem-nesma-palestinian.webp',stationArt[9])}" aria-label="فيديو حوار تسنيم ونسمة عند البحر الميت"></video>
+ <p class="small muted">تظهر الترجمة العربية تلقائيًا. بعد المشاهدة، أجب عن السؤالين في المشاهد التفاعلية أدناه.</p>
  <p id="dialogue-video-status" class="small" role="status"></p>
  </details>
  <div class="conversation-stage"><div class="student" id="student-tasneem">${studentAvatar(true)}<b class="latin">Tasneem</b></div>
@@ -2109,9 +2108,7 @@ function dialogue(){
  <div class="row"><button class="primary" id="dialogue-play">▶ شغّل الحوار</button><button class="secondary" id="dialogue-back">السابق</button><button class="secondary" id="dialogue-next">التالي</button><button class="listen" id="dialogue-repeat">أعد الجملة</button><button class="listen" id="dialogue-restart">من البداية</button></div>
  <div id="dialogue-question" class="card question-card" hidden></div><p class="small" id="dialogue-note" role="status"></p>`);
  const speakers=[$('student-tasneem'),$('student-nesma')];
- const preview=$('dialogue-preview'),video=$('dialogue-video'),videoStatus=$('dialogue-video-status'),captions=$('dialogue-video-ar');
- const videoTranslation=$('dialogue-video-translation');
- bindArabicCaptions(video,captions,videoTranslation);
+ const preview=$('dialogue-preview'),video=$('dialogue-video'),videoStatus=$('dialogue-video-status');
  function halt(){
   playing=false;turn++;
   audio.onended=null;
@@ -2176,14 +2173,10 @@ function dialogue(){
   if(!preview.open){video.pause();return;}
   if(location.protocol==='file:'){
    video.hidden=true;
-   videoTranslation.hidden=true;
    videoStatus.textContent='افتح التطبيق المنشور لمشاهدة الفيديو. يمكنك تشغيل المشاهد التفاعلية وأصواتها من هذه النسخة.';
    return;
   }
-  if(!video.hasAttribute('src')){
-   captions.src='media/tasneem-nesma.ar.vtt';
-   video.src='media/tasneem-nesma.mp4?v=tatreez';
-  }
+  if(!video.hasAttribute('src'))video.src='media/tasneem-nesma-ar.mp4';
  });
  video.addEventListener('play',()=>{if(video.isConnected)halt();});
  video.addEventListener('error',()=>{
@@ -2445,7 +2438,7 @@ const englishCopy={
  "تم تجهيز نسخة HTML. افتح الملف بالمتصفح؛ سيبدأ بواجهة الرحلة وتقدّم ذلك المتصفح.":"Your HTML copy is ready. Open it in your browser to continue the journey.",
  "قل palm دون نطق حرف l. يبدأ الصوت بـ /p/، وتهتز الأوتار الصوتية عند /b/ في balm.":"The l in “palm” is silent. Start with /p/. Feel the vibration when you say /b/ in “balm.”",
  "استخدم تدريب الأزواج أو اطلب من المعلّم الاستماع مباشرة إذا لم يعمل الميكروفون.":"If your microphone is unavailable, practice with a partner or ask your teacher to listen.",
- "يعرض الفيديو الحوار كاملًا. أجب عن السؤالين في المشاهد التفاعلية أسفل الفيديو.":"This video shows the whole dialogue. Answer the two questions in the interactive scenes underneath.",
+ "تظهر الترجمة العربية تلقائيًا. بعد المشاهدة، أجب عن السؤالين في المشاهد التفاعلية أدناه.":"Arabic subtitles appear automatically. After watching, answer the two questions in the interactive scenes below.",
  "💡 اربط الكلمة بصورة ومعنى، ثم انطقها بصوتك. افتح البطاقات التسع لإكمال المحطة.":"💡 Connect the word to its picture and meaning, then say it aloud. Open all nine cards to finish the station.",
  "أجب عن سبعة أسئلة بلا مؤقّت. تظهر النتيجة والتفسيرات بعد تثبيت جميع الإجابات.":"Answer seven questions without a timer. You will see the results and explanations after submitting all your answers.",
  "ستبدأ الأسئلة السبعة من جديد وتُستبدل النتيجة السابقة. ستحتفظ بتقدّم التدريب.":"You will start all seven questions again and replace your previous score. Your practice progress is kept.",
@@ -2607,7 +2600,7 @@ const englishCopy={
  "، الوحدة الأولى، الصفحات 2–4.":", Unit 1, pages 2–4.",
  "، ثم يأتي التصريف الثالث، مثل":"and use a past participle such as",
  "اكتب سؤالك الجديد بالإنجليزية":"Write a new question in English",
- "شاهد فيديو الحوار بالإنجليزية":"Watch the dialogue video in English",
+ "شاهد فيديو الحوار مع ترجمة عربية":"Watch the dialogue with Arabic subtitles",
  "{0}، اضغط لكشف المعنى والاستماع":"{0}: Select to reveal the meaning and listen",
  "، اضغط لكشف المعنى والاستماع":": Select to reveal the meaning and listen",
  "صور من البيئة والحياة البرية":"Photos of the area and its wildlife",
