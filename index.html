@@ -1178,80 +1178,118 @@ body[data-view="home"] #main {
   isolation: isolate;
   position: relative;
   display: grid;
-  place-items: center;
+  grid-template-areas: "host body";
+  grid-template-columns: minmax(150px, 270px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 9vw, 156px);
+  direction: ltr;
   overflow: hidden;
-  min-height: clamp(435px, 39vw, 540px);
-  padding: clamp(30px, 6vw, 88px) clamp(14px, 4vw, 58px);
+  min-height: clamp(440px, 41vw, 565px);
+  padding: clamp(24px, 5.4vw, 74px);
+  border: 1px solid #c7dce4;
   border-radius: 28px;
-  background: #123654;
-  color: #fff;
-  text-align: center;
+  background: #e7f5f6;
   box-shadow: 0 22px 60px #14375226;
 }
 
-.expedition-hero img,
-.expedition-hero::after {
+.expedition-hero > img {
   position: absolute;
   inset: 0;
+  z-index: -2;
   width: 100%;
   height: 100%;
-}
-
-.expedition-hero img {
-  z-index: -2;
   object-fit: cover;
-  object-position: 12% center;
+  object-position: center 57%;
 }
 
 .expedition-hero::after {
+  position: absolute;
   z-index: -1;
+  inset: 0;
   content: "";
-  background:
-    radial-gradient(ellipse at center, #071928ba 17%, #071c2ab0 42%, #0824381c 90%),
-    linear-gradient(180deg, #0d34561a 12%, #071f2d43 62%, #071f2d7a 100%);
+  background: linear-gradient(115deg, #133d671f, #f9e9c619 53%, #1554701a);
 }
 
 .expedition-host {
-  position: absolute;
-  inset-inline-end: clamp(20px, 3vw, 42px);
-  inset-block-end: clamp(18px, 3vw, 35px);
-  color: #213b54;
-  text-align: start;
-  padding: 9px 12px;
-  box-shadow: 0 8px 24px #112b4863;
+  grid-area: host;
+  display: grid;
+  gap: 11px;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(8px, 1.1vw, 15px);
+  border: 1px solid #fff;
+  border-radius: 24px;
+  background: #fffcf4;
+  color: #16394f;
+  box-shadow: 0 15px 35px #14375250;
+  text-align: center;
 }
 
-.expedition-hero .expedition-host img {
-  position: static;
-  z-index: auto;
-  object-position: center;
-  width: clamp(64px, 7vw, 84px);
+.expedition-host img {
+  display: block;
+  width: 100%;
   height: auto;
-  aspect-ratio: 8 / 9;
+  aspect-ratio: 25 / 28;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.expedition-host .teacher-card-copy {
+  font-size: clamp(.84rem, 1.3vw, 1rem);
+}
+
+.expedition-host button {
+  margin-block-start: 4px;
+  padding: 6px 9px;
+  border: 1px solid #cedfdf;
+  border-radius: 10px;
+  color: #16456a;
+  background: #edf7fa;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.expedition-host button:hover {
+  background: #d8eef6;
+}
+
+.expedition-body {
+  grid-area: body;
+  justify-self: end;
+  width: 100%;
+  min-width: 0;
+  max-width: 760px;
+  padding: clamp(22px, 4vw, 57px);
+  border: 1px solid #fff;
+  border-radius: 25px;
+  background: #fffaf0df;
+  color: #153753;
+  box-shadow: 0 14px 42px #153b5626;
+}
+
+html[dir="rtl"] :is(.expedition-host, .expedition-body) {
+  direction: rtl;
 }
 
 .expedition-hero h1 {
   margin: 0 0 13px;
-  color: #fff;
-  font-size: clamp(2.3rem, 7.7vw, 6.5rem);
-  line-height: 1.11;
+  font-size: clamp(2.3rem, 5.75vw, 5.5rem);
+  line-height: 1.08;
   font-weight: 800;
   text-wrap: balance;
-  text-shadow: 0 4px 24px #041e2d8c;
 }
 
 .expedition-subtitle {
-  margin: 0 auto 24px;
-  color: #f4fbff;
-  max-width: 44ch;
-  font-size: clamp(1rem, 2vw, 1.43rem);
+  margin: 0 0 24px;
+  color: #33586b;
+  font-size: clamp(1rem, 1.8vw, 1.34rem);
   font-weight: 700;
 }
 
 .expedition-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 11px;
 }
 
@@ -1262,7 +1300,7 @@ body[data-view="home"] #main {
   justify-content: center;
   min-height: 46px;
   padding: 11px 20px;
-  border: 1px solid transparent;
+  border: 1px solid #c7dbe4;
   border-radius: 13px;
   color: #172945;
   font-weight: 800;
@@ -1272,7 +1310,9 @@ body[data-view="home"] #main {
 .expedition-actions #start {
   --station: #ffa447;
   --station-hover: #ffbb68;
+  border-color: #ed922e;
   background-color: var(--station);
+  box-shadow: 0 3px 0 #ab5d18;
 }
 
 .expedition-actions #start:hover {
@@ -1289,19 +1329,86 @@ body[data-view="home"] #main {
 
 .expedition-hero .journey-preview {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 6px 15px;
   max-width: none;
   padding: 0;
-  margin: 20px auto 0;
+  margin: 22px 0 0;
   border: 0;
-  color: #fff;
+  color: #24485c;
 }
 
 .expedition-hero .journey-preview li {
   padding: 0;
   border: 0;
+}
+
+.expedition-hero .journey-step-number {
+  color: #925016;
+}
+
+@media (max-width: 700px) {
+  .expedition-hero {
+    grid-template-areas: "host body";
+    grid-template-columns: minmax(98px, 31%) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(8px, 2.8vw, 17px);
+    min-height: auto;
+    padding: clamp(12px, 4vw, 24px);
+    border-radius: 19px;
+  }
+
+  .expedition-hero > img {
+    object-position: 59% center;
+  }
+
+  .expedition-host {
+    align-self: start;
+    gap: 7px;
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .expedition-host img {
+    border-radius: 10px;
+  }
+
+  .expedition-host button {
+    padding: 4px 3px;
+    font-size: .76rem;
+  }
+
+  .expedition-body {
+    padding: clamp(9px, 3vw, 19px);
+    border-radius: 16px;
+  }
+
+  .expedition-hero h1 {
+    margin-block-end: 8px;
+    font-size: clamp(1.5rem, 6vw, 2.8rem);
+  }
+
+  .expedition-subtitle {
+    margin-block-end: 13px;
+    font-size: .86rem;
+  }
+
+  .expedition-actions {
+    gap: 7px;
+  }
+
+  .expedition-actions a,
+  .expedition-actions #start {
+    min-height: 41px;
+    padding: 7px 8px;
+    font-size: .79rem;
+    text-align: center;
+  }
+
+  .expedition-hero .journey-preview {
+    margin-block-start: 13px;
+    gap: 3px 10px;
+  }
 }
 
 .expedition-section {
@@ -1505,22 +1612,6 @@ body[data-view="home"] #main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .expedition-hero {
-    border-radius: 19px;
-  }
-
-  .expedition-hero img {
-    object-position: 5% center;
-  }
-
-}
-
-@media (max-width: 900px) {
-  .expedition-host {
-    position: relative;
-    inset: auto;
-    margin-block-start: 22px;
-  }
 }
 
 @media (max-width: 380px) {
@@ -1713,8 +1804,8 @@ function home(){
  const any=state.page!==0||state.done.length||state.words.length||state.quiz.answers.length;
  $('content').className='hero';
  $('content').innerHTML=`<section class="expedition-hero" aria-labelledby="expedition-title">
- <img id="expedition-image" src="${lessonImage('dead-sea-shore-hero.webp',coverSrc)}" alt="" fetchpriority="high" width="1700" height="567">
- <div>
+ <img id="expedition-image" src="${lessonImage('dead-sea-map-hero.webp',coverSrc)}" alt="" fetchpriority="high" width="1672" height="941">
+ <div class="expedition-body">
   <h1 id="expedition-title">زيارة إلى البحر الميت</h1>
   <p class="expedition-subtitle">مغامرة باللغة الإنجليزية للصف السادس</p>
   <div class="expedition-actions">
@@ -1727,11 +1818,11 @@ function home(){
    <li><span class="journey-step-number" aria-hidden="true">3</span><span>جرّب التحدّي</span></li>
   </ol>
  </div>
- <div class="teacher-card expedition-host">
-  <img src="${teacherPortrait}" alt="" width="160" height="180">
+ <div class="expedition-host">
+  <img src="${lessonImage('asmaa-hero-portrait.webp',teacherPortrait)}" alt="" width="300" height="336">
   <div class="teacher-card-copy">
    <strong>أسماء منصور</strong>
-   <button type="button" id="hero-welcome" aria-haspopup="dialog"><span aria-hidden="true"></span> شاهدي ترحيب المعلّمة</button>
+   <button type="button" id="hero-welcome" aria-haspopup="dialog">شاهدي ترحيب المعلّمة</button>
   </div>
  </div>
 </section>
