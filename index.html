@@ -1422,6 +1422,11 @@ html[dir="rtl"] :is(.expedition-host, .expedition-body) {
   line-height: 1.25;
 }
 
+.expedition-lesson-film .lesson-video {
+  width: 100%;
+  margin-block: 0;
+}
+
 .expedition-vision {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(270px, .72fr);
@@ -1802,6 +1807,8 @@ function lessonImage(name,fallback){
 }
 function home(){
  const any=state.page!==0||state.done.length||state.words.length||state.quiz.answers.length;
+ const filmPath='media/a-visit-to-the-dead-sea.mp4';
+ const filmSource=lessonImage('a-visit-to-the-dead-sea.mp4',new URL(filmPath,'https://ass11mm13-hue.github.io/Dead-sea-english-grade6/').href);
  $('content').className='hero';
  $('content').innerHTML=`<section class="expedition-hero" aria-labelledby="expedition-title">
  <img id="expedition-image" src="${lessonImage('dead-sea-map-hero.webp',coverSrc)}" alt="" fetchpriority="high" width="1672" height="941">
@@ -1810,6 +1817,7 @@ function home(){
   <p class="expedition-subtitle">مغامرة باللغة الإنجليزية للصف السادس</p>
   <div class="expedition-actions">
    <button type="button" class="primary" id="start">${any?'تابع رحلتك':'ابدأ رحلتك'}</button>
+   <a href="#lesson-explanation">شاهد شرح الدرس</a>
    <a href="#journey-map-title">اكتشف الخريطة</a>
   </div>
   <ol class="journey-preview" role="list" aria-label="خطوات الرحلة">
@@ -1825,6 +1833,13 @@ function home(){
    <button type="button" id="hero-welcome" aria-haspopup="dialog">شاهدي ترحيب المعلّمة</button>
   </div>
  </div>
+</section>
+<section class="expedition-section expedition-lesson-film" id="lesson-explanation" aria-labelledby="lesson-explanation-title">
+ <h2 id="lesson-explanation-title">فيديو شرح الدرس</h2>
+ <video class="lesson-video" controls playsinline preload="none" poster="${lessonImage('a-visit-to-the-dead-sea.webp',coverSrc)}" aria-labelledby="lesson-explanation-title">
+  <source src="${filmSource}" type="video/mp4">
+  <a href="${filmSource}">افتح فيديو شرح الدرس</a>
+ </video>
 </section>
 <section class="expedition-section expedition-vision" aria-labelledby="vision-title">
  <div>
@@ -1872,6 +1887,7 @@ function home(){
 </section>`;
  const startJourney=()=>go(state.page||(route.slice(1).find(i=>!includes('done',i))??8));
  $('start').onclick=startJourney;
+ cleanup=()=>$('lesson-explanation')?.querySelector('video').pause();
  $('hero-welcome').onclick=showTeacherWelcome;
  $('teacher-welcome').onclick=showTeacherWelcome;
  const image=$('expedition-image');
@@ -2449,6 +2465,9 @@ const englishCopy={
  "ابدأ رحلتك":"Start Your Adventure",
  "تابع رحلتك":"Continue Your Adventure",
  "اكتشف الخريطة":"Explore the Map",
+ "شاهد شرح الدرس":"Watch the Lesson",
+ "فيديو شرح الدرس":"Lesson Explanation Video",
+ "افتح فيديو شرح الدرس":"Open the Lesson Video",
  "رؤيتنا":"Our Vision",
  "الإنجليزية بتساعدك تكتشف العالم. في هذه الرحلة ستتعرّف إلى البحر الميت وتستخدم كلمات جديدة. استمع وتكلّم واقرأ والعب مثل مستكشف حقيقي.":"English helps you explore the world. On this journey, you’ll discover the Dead Sea and use new words. Listen, speak, read, and play like a real explorer.",
  "أتعلم":"Learn",
