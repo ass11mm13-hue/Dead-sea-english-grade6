@@ -1422,9 +1422,36 @@ html[dir="rtl"] :is(.expedition-host, .expedition-body) {
   line-height: 1.25;
 }
 
-.expedition-lesson-film .lesson-video {
+.lesson-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: clamp(15px, 4vw, 42px);
+  padding: clamp(16px, 4vw, 40px);
+  border: 1px solid #cbdfe4;
+  border-radius: 23px;
+  background: #eff8fa;
+}
+
+.lesson-film video {
   width: 100%;
-  margin-block: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: #142f46;
+}
+
+.lesson-film-link {
+  display: inline-block;
+  margin-block-start: 15px;
+  color: #174d70;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .lesson-film {
+    grid-template-columns: 1fr;
+  }
 }
 
 .expedition-vision {
@@ -1806,9 +1833,8 @@ function lessonImage(name,fallback){
  return location.protocol==='file:'||document.documentElement.dataset.standalone==='true'?fallback:`media/${name}`;
 }
 function home(){
+ const online=location.protocol!=='file:'&&document.documentElement.dataset.standalone!=='true';
  const any=state.page!==0||state.done.length||state.words.length||state.quiz.answers.length;
- const filmPath='media/a-visit-to-the-dead-sea.mp4';
- const filmSource=lessonImage('a-visit-to-the-dead-sea.mp4',new URL(filmPath,'https://ass11mm13-hue.github.io/Dead-sea-english-grade6/').href);
  $('content').className='hero';
  $('content').innerHTML=`<section class="expedition-hero" aria-labelledby="expedition-title">
  <img id="expedition-image" src="${lessonImage('dead-sea-map-hero.webp',coverSrc)}" alt="" fetchpriority="high" width="1672" height="941">
@@ -1817,7 +1843,6 @@ function home(){
   <p class="expedition-subtitle">مغامرة باللغة الإنجليزية للصف السادس</p>
   <div class="expedition-actions">
    <button type="button" class="primary" id="start">${any?'تابع رحلتك':'ابدأ رحلتك'}</button>
-   <a href="#lesson-explanation">شاهد شرح الدرس</a>
    <a href="#journey-map-title">اكتشف الخريطة</a>
   </div>
   <ol class="journey-preview" role="list" aria-label="خطوات الرحلة">
@@ -1825,6 +1850,7 @@ function home(){
    <li><span class="journey-step-number" aria-hidden="true">2</span><span>تدرّب على النطق</span></li>
    <li><span class="journey-step-number" aria-hidden="true">3</span><span>جرّب التحدّي</span></li>
   </ol>
+  <a class="lesson-film-link" href="#lesson-explanation">▶ <span>شاهد شرح الدرس كاملًا</span></a>
  </div>
  <div class="expedition-host">
   <img src="${lessonImage('asmaa-hero-portrait.webp',teacherPortrait)}" alt="" width="300" height="336">
@@ -1833,13 +1859,6 @@ function home(){
    <button type="button" id="hero-welcome" aria-haspopup="dialog">شاهدي ترحيب المعلّمة</button>
   </div>
  </div>
-</section>
-<section class="expedition-section expedition-lesson-film" id="lesson-explanation" aria-labelledby="lesson-explanation-title">
- <h2 id="lesson-explanation-title">فيديو شرح الدرس</h2>
- <video class="lesson-video" controls playsinline preload="none" poster="${lessonImage('a-visit-to-the-dead-sea.webp',coverSrc)}" aria-labelledby="lesson-explanation-title">
-  <source src="${filmSource}" type="video/mp4">
-  <a href="${filmSource}">افتح فيديو شرح الدرس</a>
- </video>
 </section>
 <section class="expedition-section expedition-vision" aria-labelledby="vision-title">
  <div>
@@ -1851,6 +1870,17 @@ function home(){
   <li><span aria-hidden="true">🧭</span><strong>أستكشف</strong><span>أستكشف المكان</span></li>
   <li><span aria-hidden="true">🎙️</span><strong>أتكلم</strong><span>أتكلم بثقة</span></li>
  </ul>
+</section>
+<section class="expedition-section lesson-film" id="lesson-explanation" aria-labelledby="full-lesson-title">
+ <div>
+  <h2 id="full-lesson-title">شاهد شرح الدرس كاملًا</h2>
+  <p>اسمع قصة رانيا، وردّد الكلمات، ثم جرّب سؤالًا بالمضارع التام. فكّر في الإجابة قبل ظهورها على الشاشة.</p>
+  ${online?'<button type="button" class="secondary" id="full-lesson-translation" aria-pressed="false">ترجمة الفيديو بالعربية</button><p id="full-lesson-status" role="status"></p>':'<a href="https://ass11mm13-hue.github.io/Dead-sea-english-grade6/#lesson-explanation">افتح الموقع لمشاهدة شرح الدرس</a>'}
+ </div>
+ ${online?`<video id="full-lesson-video" controls playsinline preload="none" poster="media/dead-sea-full-lesson.webp" aria-labelledby="full-lesson-title" src="media/dead-sea-full-lesson.mp4">
+  <track kind="captions" src="media/dead-sea-full-lesson.en.vtt" srclang="en" label="English">
+  <track kind="subtitles" id="full-lesson-ar" src="media/dead-sea-full-lesson.ar.vtt" srclang="ar" label="العربية">
+ </video>`:''}
 </section>
 <section class="expedition-section" aria-labelledby="journey-map-title">
  <h2 id="journey-map-title">خريطة الرحلة</h2>
@@ -1887,9 +1917,18 @@ function home(){
 </section>`;
  const startJourney=()=>go(state.page||(route.slice(1).find(i=>!includes('done',i))??8));
  $('start').onclick=startJourney;
- cleanup=()=>$('lesson-explanation')?.querySelector('video').pause();
  $('hero-welcome').onclick=showTeacherWelcome;
  $('teacher-welcome').onclick=showTeacherWelcome;
+ if(online){
+  const film=$('full-lesson-video'), captions=$('full-lesson-ar');
+  captions.track.mode=locale==='ar'?'showing':'disabled';
+  bindArabicCaptions(film,captions,$('full-lesson-translation'));
+  film.addEventListener('play',stopSpeech);
+  film.addEventListener('error',()=>{
+   $('full-lesson-status').textContent='تعذّر تحميل الفيديو. يمكنك متابعة الأنشطة من خريطة الرحلة.';
+  });
+  cleanup=()=>film.pause();
+ }
  const image=$('expedition-image');
  image.addEventListener('error',()=>{image.src=coverSrc;},{once:true});
  $('content').querySelectorAll('[data-entry]').forEach(button=>{
@@ -2126,6 +2165,7 @@ function results(){
 }
 function showDialog(title,html){previousFocus=document.activeElement;$('modal').hidden=false;$('modal').className='dialog-overlay';$('modal').innerHTML=`<section class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-head no-print"><h2 id="dialog-title">${title}</h2><button class="close" id="dialog-close" aria-label="إغلاق">×</button></div>${html}</section>`;document.body.style.overflow='hidden';$('dialog-close').onclick=closeDialog;$('modal').onclick=e=>{if(e.target===$('modal'))closeDialog();};function keys(e){if(e.key==='Escape')closeDialog();if(e.key==='Tab'){const els=[...$('modal').querySelectorAll('button,a,input,summary,select,video[controls]')].filter(el=>!el.disabled&&el.getClientRects().length);const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}document.addEventListener('keydown',keys);modalCleanup=()=>document.removeEventListener('keydown',keys);$('dialog-close').focus();}
 function showTeacherWelcome(){
+ $('full-lesson-video')?.pause();
  if(location.protocol==='file:'){
   showDialog('ترحيب المعلّمة',`<p>افتح الموقع المنشور لمشاهدة فيديو ترحيب المعلّمة.</p><a href="https://ass11mm13-hue.github.io/Dead-sea-english-grade6/">افتح الموقع</a>`);
   return;
@@ -2457,6 +2497,10 @@ function pronunciation(){
  draw();
 }
 const englishCopy={
+ "شاهد شرح الدرس كاملًا":"Watch the full lesson",
+ "اسمع قصة رانيا، وردّد الكلمات، ثم جرّب سؤالًا بالمضارع التام. فكّر في الإجابة قبل ظهورها على الشاشة.":"Hear Rania’s story, say the words, and try a present perfect question. Think of your answer before the video shows it.",
+ "افتح الموقع لمشاهدة شرح الدرس":"Open the site to watch the full lesson",
+ "تعذّر تحميل الفيديو. يمكنك متابعة الأنشطة من خريطة الرحلة.":"The video could not load. Use the journey map to continue the activities.",
  "رحلة رانيا إلى البحر الميت":"Rania’s Visit to the Dead Sea",
  "تذكّر معنى float. ابحث عن الكلمة في النص.":"Think of the meaning of float. Look for the word in the text.",
  "خريطة الرحلة":"Your Journey Map",
@@ -2465,9 +2509,6 @@ const englishCopy={
  "ابدأ رحلتك":"Start Your Adventure",
  "تابع رحلتك":"Continue Your Adventure",
  "اكتشف الخريطة":"Explore the Map",
- "شاهد شرح الدرس":"Watch the Lesson",
- "فيديو شرح الدرس":"Lesson Explanation Video",
- "افتح فيديو شرح الدرس":"Open the Lesson Video",
  "رؤيتنا":"Our Vision",
  "الإنجليزية بتساعدك تكتشف العالم. في هذه الرحلة ستتعرّف إلى البحر الميت وتستخدم كلمات جديدة. استمع وتكلّم واقرأ والعب مثل مستكشف حقيقي.":"English helps you explore the world. On this journey, you’ll discover the Dead Sea and use new words. Listen, speak, read, and play like a real explorer.",
  "أتعلم":"Learn",
