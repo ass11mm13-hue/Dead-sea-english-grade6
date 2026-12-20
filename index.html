@@ -3260,7 +3260,11 @@ $('reset').onclick=()=>{
  $('reset-confirm').onclick=()=>{closeDialog();state=fresh();save();readTab=grammarTab=listenTab=mapTab=0;go(0);};
  $('reset-cancel').onclick=closeDialog;
 };
-const openPresentPerfect=new URLSearchParams(location.search).get('lesson')==='present-perfect';
-go(openPresentPerfect?5:0,openPresentPerfect);
+const requestedLesson=new URLSearchParams(location.search).get('lesson');
+const lessonPage=new Map([
+ ['explore',1],['present-perfect',5],['challenge',8],['dialogue',9],['pronunciation',10]
+]).get(requestedLesson)??0;
+go(lessonPage,lessonPage!==0);
 initLocale();
+if(requestedLesson==='full-lesson')$('lesson-explanation').scrollIntoView({behavior:'instant'});
 </script></body></html>
