@@ -1298,6 +1298,7 @@ html[dir="rtl"] :is(.expedition-host, .expedition-body) {
 }
 
 .expedition-actions a,
+.expedition-actions .hero-install,
 .expedition-actions #start {
   display: inline-flex;
   align-items: center;
@@ -1309,6 +1310,54 @@ html[dir="rtl"] :is(.expedition-host, .expedition-body) {
   color: #172945;
   font-weight: 800;
   text-decoration: none;
+}
+
+[data-install-app] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+html:not([data-app-install]) [data-install-app],
+html[data-standalone] [data-install-app] {
+  display: none;
+}
+
+.install-icon {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-width: 0 2px 2px;
+  border-radius: 0 0 3px 3px;
+  clip-path: polygon(0 60%, 20% 60%, 20% 0, 80% 0, 80% 60%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.install-icon::before,
+.install-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+
+.install-icon::before {
+  top: 0;
+  height: 10px;
+  border-left: 2px solid currentColor;
+  transform: translateX(-50%);
+}
+
+.install-icon::after {
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateX(-50%) rotate(45deg);
 }
 
 .expedition-actions #start {
@@ -1329,6 +1378,21 @@ html[dir="rtl"] :is(.expedition-host, .expedition-body) {
 
 .expedition-actions a:hover {
   background: #eaf5fd;
+}
+
+.expedition-actions .hero-install {
+  color: #0e4b43;
+  background: #e5f7ed;
+  border-color: #8bc6b1;
+}
+
+.expedition-actions .hero-install:hover {
+  background: #cdf0df;
+}
+
+.expedition-actions .hero-install:focus-visible {
+  outline: 3px solid #0e4b43;
+  outline-offset: 2px;
 }
 
 .expedition-hero .journey-preview {
@@ -1402,11 +1466,16 @@ html[dir="rtl"] :is(.expedition-host, .expedition-body) {
   }
 
   .expedition-actions a,
+  .expedition-actions .hero-install,
   .expedition-actions #start {
     min-height: 41px;
     padding: 7px 8px;
     font-size: .79rem;
     text-align: center;
+  }
+
+  .expedition-actions .hero-install {
+    min-height: 44px;
   }
 
   .expedition-hero .journey-preview {
@@ -1668,7 +1737,7 @@ html[dir="rtl"] :is(.expedition-host, .expedition-body) {
  <a href="#teacher-title">المعلّمة</a>
 </nav>
 <button class="lesson-home-link" id="lesson-home" type="button">الصفحة الرئيسية</button>
-<div class="top-tools"><span class="chip" id="stars" dir="ltr" aria-label="نجوم إكمال التدريب" title="نجوم إكمال التدريب">⭐ 0 / 5</span><button class="icon-btn" id="font" dir="ltr" aria-pressed="false" aria-label="تكبير الخط">A+</button><button class="icon-btn" id="guide">دليل المعلّم</button><button class="icon-btn" id="install-app" hidden>ثبّت التطبيق</button><label class="language-picker"><span>لغة الموقع</span><select id="site-language" aria-label="لغة العرض"><option value="en" lang="en">English</option><option value="ar" lang="ar" dir="rtl" data-keep-language>العربية</option></select></label></div></header>
+<div class="top-tools"><span class="chip" id="stars" dir="ltr" aria-label="نجوم إكمال التدريب" title="نجوم إكمال التدريب">⭐ 0 / 5</span><button class="icon-btn" id="font" dir="ltr" aria-pressed="false" aria-label="تكبير الخط">A+</button><button class="icon-btn" id="guide">دليل المعلّم</button><button type="button" class="icon-btn" id="install-app" data-install-app><span class="install-icon" aria-hidden="true"></span>ثبّت التطبيق</button><label class="language-picker"><span>لغة الموقع</span><select id="site-language" aria-label="لغة العرض"><option value="en" lang="en">English</option><option value="ar" lang="ar" dir="rtl" data-keep-language>العربية</option></select></label></div></header>
 <div class="workspace"><aside class="sidebar"><div class="eyebrow">خريطة رحلتك</div><nav id="nav" aria-label="محطات التعلّم"></nav><div class="passport"><div class="passport-label"><b>جواز المستكشف</b><span id="progress-label" dir="ltr">0 / 10</span></div><div class="meter" role="progressbar" id="progress" aria-label="المحطات التعليمية المكتملة" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="bar"></i></div><p class="tiny muted" style="margin:10px 0 0">كل محطة مكتملة تقرّبك من نهاية الرحلة.</p></div><div class="sidebar-note">🧭 الخطأ بداية اكتشاف!<br>جرّب، اقرأ التلميح، ثم حاول مجددًا.</div></aside><div><div class="breadcrumbs"><span id="crumb">رحلتك تبدأ هنا</span><span class="en">English for Palestine · 6B</span></div><main id="main" tabindex="-1" class="panel" aria-label="محتوى المحطة"></main>
 <div class="station-complete" id="station-complete" hidden>
  <strong id="station-complete-label"></strong>
@@ -1848,6 +1917,7 @@ function home(){
   <div class="expedition-actions">
    <button type="button" class="primary" id="start">${any?'تابع رحلتك':'ابدأ رحلتك'}</button>
    <a href="#journey-map-title">اكتشف الخريطة</a>
+   <button type="button" class="hero-install" data-install-app><span class="install-icon" aria-hidden="true"></span>ثبّت التطبيق</button>
   </div>
   <ol class="journey-preview" role="list" aria-label="خطوات الرحلة">
    <li><span class="journey-step-number" aria-hidden="true">1</span><span>استكشف المكان</span></li>
@@ -2215,7 +2285,7 @@ function guide(){
  $('guide-infographic').onclick=()=>{closeDialog();showInfographic();$('back-guide').onclick=()=>{closeDialog();guide();};};
  $('download').onclick=download;
 }
-function download(){const clean=document.documentElement.cloneNode(true);restoreAuthoredLanguage(document.documentElement,clean);clean.lang='en';clean.dir='ltr';clean.dataset.standalone='true';clean.querySelectorAll('#pwa-runtime,link[rel=manifest],link[rel=apple-touch-icon]').forEach(el=>el.remove());clean.querySelector('#install-app').hidden=true;clean.querySelector('#lesson-book').href=new URL('media/english-for-palestine-6b-dead-sea-pages-2-4.pdf','https://ass11mm13-hue.github.io/Dead-sea-english-grade6/').href;clean.querySelector('#main').replaceChildren();clean.querySelector('#nav').replaceChildren();clean.querySelector('#modal').replaceChildren();clean.querySelector('#modal').hidden=true;clean.querySelector('body').style.overflow='';clean.querySelectorAll('.confetti').forEach(e=>e.remove());const html='<!doctype html>\n'+clean.outerHTML;const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dead-sea-english-grade6.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);$('status').textContent='تم تجهيز نسخة HTML. افتح الملف بالمتصفح؛ سيبدأ بواجهة الرحلة وتقدّم ذلك المتصفح.';}
+function download(){const clean=document.documentElement.cloneNode(true);restoreAuthoredLanguage(document.documentElement,clean);clean.lang='en';clean.dir='ltr';clean.dataset.standalone='true';clean.querySelectorAll('#pwa-runtime,link[rel=manifest],link[rel=apple-touch-icon]').forEach(el=>el.remove());delete clean.dataset.appInstall;clean.querySelector('#lesson-book').href=new URL('media/english-for-palestine-6b-dead-sea-pages-2-4.pdf','https://ass11mm13-hue.github.io/Dead-sea-english-grade6/').href;clean.querySelector('#main').replaceChildren();clean.querySelector('#nav').replaceChildren();clean.querySelector('#modal').replaceChildren();clean.querySelector('#modal').hidden=true;clean.querySelector('body').style.overflow='';clean.querySelectorAll('.confetti').forEach(e=>e.remove());const html='<!doctype html>\n'+clean.outerHTML;const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dead-sea-english-grade6.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);$('status').textContent='تم تجهيز نسخة HTML. افتح الملف بالمتصفح؛ سيبدأ بواجهة الرحلة وتقدّم ذلك المتصفح.';}
 function showInfographic(){
  if(locale==='en'){
   showDialog('Project overview',`<div class="cards">

@@ -1,4 +1,4 @@
-const cacheName = 'dead-sea-app-v1';
+const cacheName = 'dead-sea-app-v2';
 const scopeUrl = new URL(self.registration.scope);
 const homepage = new URL('./', scopeUrl).href;
 const appAssets = [

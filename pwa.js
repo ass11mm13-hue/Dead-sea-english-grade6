@@ -1,9 +1,9 @@
-const installButton = document.getElementById('install-app');
+const appPage = document.documentElement;
 
-if (installButton && location.protocol !== 'file:' && !document.documentElement.dataset.standalone) {
+if (location.protocol !== 'file:' && !appPage.dataset.standalone) {
   let installRequest;
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  installButton.hidden = Boolean(installed);
+  if (!installed) appPage.dataset.appInstall = '';
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
@@ -12,22 +12,27 @@ if (installButton && location.protocol !== 'file:' && !document.documentElement.
 
   window.addEventListener('appinstalled', () => {
     installRequest = null;
-    installButton.hidden = true;
+    delete appPage.dataset.appInstall;
   });
 
-  installButton.onclick = async () => {
+  document.addEventListener('click', async event => {
+    if (!event.target.closest('[data-install-app]')) return;
     if (installRequest) {
       const prompt = installRequest;
       installRequest = null;
-      await prompt.prompt();
-      return;
+      try {
+        await prompt.prompt();
+        return;
+      } catch (error) {
+        console.warn('Dead Sea app install prompt:', error.message);
+      }
     }
     showDialog('ثبّت التطبيق', `
       <p>على أندرويد، افتح قائمة Chrome واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
       <p>على iPhone وiPad، افتح الموقع في Safari، واضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».</p>
       <p>على اللابتوب، افتح الموقع في Chrome أو Edge واختر «تثبيت التطبيق» من شريط العنوان أو قائمة المتصفح.</p>
     `);
-  };
+  });
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./service-worker.js').catch(error => {
