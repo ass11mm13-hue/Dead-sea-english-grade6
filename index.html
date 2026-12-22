@@ -4,7 +4,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="media/app-icon-192.png">
 <meta name="theme-color" content="#183d62">
-<script id="pwa-runtime" src="pwa.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9ed"><meta name="description" content="An interactive Grade 6 English lesson with Dead Sea vocabulary, reading, listening, pronunciation, and the present perfect."><title>Dead Sea Explorers | A Visit to the Dead Sea</title>
+<script id="pwa-runtime" src="pwa.js" defer></script>
+<link id="workshop-viewer-style" rel="stylesheet" href="workshop-viewer.css">
+<script id="workshop-viewer-runtime" src="workshop-viewer.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9ed"><meta name="description" content="An interactive Grade 6 English lesson with Dead Sea vocabulary, reading, listening, pronunciation, and the present perfect."><title>Dead Sea Explorers | A Visit to the Dead Sea</title>
 <style>
 /* Noto Kufi Arabic: Copyright 2019 Google LLC. All Rights Reserved.
 Noto Sans Arabic: Copyright 2015–2020 Google LLC. All Rights Reserved.
@@ -2370,7 +2372,7 @@ function guide(){
  $('guide-infographic').onclick=()=>{closeDialog();showInfographic();$('back-guide').onclick=()=>{closeDialog();guide();};};
  $('download').onclick=download;
 }
-function download(){const clean=document.documentElement.cloneNode(true);restoreAuthoredLanguage(document.documentElement,clean);clean.lang='en';clean.dir='ltr';clean.dataset.standalone='true';clean.querySelectorAll('#pwa-runtime,link[rel=manifest],link[rel=apple-touch-icon]').forEach(el=>el.remove());delete clean.dataset.appInstall;clean.querySelector('#offline-app').hidden=true;clean.querySelector('#lesson-book').href=new URL('media/english-for-palestine-6b-dead-sea-pages-2-4.pdf','https://ass11mm13-hue.github.io/Dead-sea-english-grade6/').href;clean.querySelector('#main').replaceChildren();clean.querySelector('#nav').replaceChildren();clean.querySelector('#modal').replaceChildren();clean.querySelector('#modal').hidden=true;clean.querySelector('body').style.overflow='';clean.querySelectorAll('.confetti').forEach(e=>e.remove());const html='<!doctype html>\n'+clean.outerHTML;const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dead-sea-english-grade6.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);$('status').textContent='تم تجهيز نسخة HTML. افتح الملف بالمتصفح؛ سيبدأ بواجهة الرحلة وتقدّم ذلك المتصفح.';}
+function download(){const clean=document.documentElement.cloneNode(true);restoreAuthoredLanguage(document.documentElement,clean);clean.lang='en';clean.dir='ltr';clean.dataset.standalone='true';clean.querySelectorAll('#pwa-runtime,#workshop-viewer-runtime,#workshop-viewer-style,link[rel=manifest],link[rel=apple-touch-icon]').forEach(el=>el.remove());delete clean.dataset.appInstall;clean.querySelector('#offline-app').hidden=true;clean.querySelector('#lesson-book').href=new URL('media/english-for-palestine-6b-dead-sea-pages-2-4.pdf','https://ass11mm13-hue.github.io/Dead-sea-english-grade6/').href;clean.querySelector('#main').replaceChildren();clean.querySelector('#nav').replaceChildren();clean.querySelector('#modal').replaceChildren();clean.querySelector('#modal').hidden=true;clean.querySelector('body').style.overflow='';clean.querySelectorAll('.confetti').forEach(e=>e.remove());const html='<!doctype html>\n'+clean.outerHTML;const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dead-sea-english-grade6.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);$('status').textContent='تم تجهيز نسخة HTML. افتح الملف بالمتصفح؛ سيبدأ بواجهة الرحلة وتقدّم ذلك المتصفح.';}
 function showInfographic(){
  if(locale==='en'){
   showDialog('Project overview',`<div class="cards">
@@ -3291,9 +3293,10 @@ $('reset').onclick=()=>{
  $('reset-cancel').onclick=closeDialog;
 };
 const requestedLesson=new URLSearchParams(location.search).get('lesson');
-const lessonPage=new Map([
+const lessonPages=new Map([
  ['explore',1],['present-perfect',5],['challenge',8],['dialogue',9],['pronunciation',10]
-]).get(requestedLesson)??0;
+]);
+const lessonPage=lessonPages.get(requestedLesson)??0;
 go(lessonPage,lessonPage!==0);
 initLocale();
 if(requestedLesson==='full-lesson')$('lesson-explanation').scrollIntoView({behavior:'instant'});

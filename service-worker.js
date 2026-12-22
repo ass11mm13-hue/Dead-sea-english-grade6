@@ -1,9 +1,9 @@
-const cacheName = 'dead-sea-app-v7';
+const cacheName = 'dead-sea-app-v8';
 const mediaCacheName = 'dead-sea-lesson-media-v1';
 const scopeUrl = new URL(self.registration.scope);
 const homepage = new URL('./', scopeUrl).href;
 const appAssets = [
-  './', 'pwa.js', 'manifest.webmanifest',
+  './', 'pwa.js', 'manifest.webmanifest', 'workshop-viewer.js', 'workshop-viewer.css',
   'media/app-icon-192.png', 'media/app-icon-512.png',
   'media/asmaa-hero-portrait.webp', 'media/dead-sea-map-hero.webp',
   'media/dead-sea-expedition.webp', 'media/dead-sea-ein-feshkha.webp',
@@ -12,6 +12,7 @@ const appAssets = [
   'media/tasneem-speech-sprite.webp', 'media/nesma-speech-sprite.webp',
   'media/dead-sea-full-lesson.webp', 'media/present-perfect.webp',
   'media/english-for-palestine-6b-dead-sea-pages-2-4.pdf',
+  ...[1, 2, 3, 4, 5].map(slide => `media/workshop-slides/slide-${slide}.webp`),
 ].map(path => new URL(path, scopeUrl).href);
 const cacheableAssets = new Set(appAssets);
 const lessonMedia = [

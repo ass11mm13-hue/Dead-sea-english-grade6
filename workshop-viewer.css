@@ -1,0 +1,104 @@
+.workshop-overlay {
+  padding: 12px;
+}
+
+.workshop-overlay .dialog-box {
+  width: min(100%, 1320px, calc((100dvh - 170px) * 16 / 9));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: clamp(8px, 1.6vw, 18px);
+}
+
+.workshop-overlay .dialog-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 2.2vw, 24px);
+}
+
+.workshop-stage {
+  position: relative;
+  background: #f4efdf;
+}
+
+.workshop-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.workshop-station {
+  position: absolute;
+  width: 16.2%;
+  height: 4%;
+  padding: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: transparent;
+  line-height: 1;
+}
+
+.workshop-station-home {
+  left: 8.48%;
+  top: 68.75%;
+  width: 48%;
+}
+
+.workshop-station:hover {
+  background: #e3bb4133;
+}
+
+.workshop-station:focus-visible {
+  outline: 2px solid #124b3a;
+  outline-offset: -2px;
+}
+
+.workshop-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 10px;
+}
+
+.workshop-controls button,
+.workshop-controls a {
+  min-height: 44px;
+}
+
+.workshop-controls a {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 8px;
+  color: #174d70;
+}
+
+#workshop-count {
+  min-width: 3em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .workshop-overlay .dialog-box {
+    width: 100%;
+  }
+
+  #workshop-slide-links:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .workshop-station {
+    position: static;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 6px;
+    border: 1px solid #d9cda9;
+    background: #fff;
+    color: #124b3a;
+    font-size: .82rem;
+  }
+}
