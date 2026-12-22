@@ -1,9 +1,9 @@
-const cacheName = 'dead-sea-app-v9';
+const cacheName = 'dead-sea-app-v10';
 const mediaCacheName = 'dead-sea-lesson-media-v1';
 const scopeUrl = new URL(self.registration.scope);
 const homepage = new URL('./', scopeUrl).href;
 const appAssets = [
-  './', 'pwa.js', 'manifest.webmanifest', 'workshop-viewer.js', 'workshop-viewer.css',
+  './', 'pwa.js', 'manifest.webmanifest', 'workshop-viewer.js?v=2', 'workshop-viewer.css',
   'media/app-icon-192.png', 'media/app-icon-512.png',
   'media/asmaa-hero-portrait.webp', 'media/dead-sea-map-hero.webp',
   'media/dead-sea-expedition.webp', 'media/dead-sea-ein-feshkha.webp',
