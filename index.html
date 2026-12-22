@@ -1515,36 +1515,42 @@ html[data-standalone] [data-install-app] {
   background: #142f46;
 }
 
-.expedition-resources {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  margin-block-start: 15px;
-}
-
-.lesson-film-link,
-.presentation-download {
+.lesson-film-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  margin-block-start: 15px;
   color: #174d70;
   font-weight: 700;
   text-underline-offset: 4px;
 }
 
-.presentation-download {
+.expedition-actions .presentation-download {
+  gap: 7px;
   min-height: 44px;
-  padding-inline: 12px;
-  border: 1px solid #dbc59e;
-  border-radius: 10px;
-  background: #fff5e6;
-  color: #694526;
-  text-decoration: none;
+  border-color: #183d62;
+  background: #183d62;
+  color: #fff;
 }
 
-.presentation-download:hover {
-  background: #fae9cc;
+.expedition-actions .presentation-download:hover {
+  background: #204d75;
+}
+
+.workshop-screen-icon {
+  position: relative;
+  flex: 0 0 16px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  margin-bottom: 3px;
+}
+
+.workshop-screen-icon::after {
+  content: "";
+  position: absolute;
+  inset: auto 3px -4px;
+  border-bottom: 1.5px solid currentColor;
 }
 
 @media (max-width: 700px) {
@@ -1992,6 +1998,9 @@ function home(){
   <p class="expedition-subtitle">مغامرة باللغة الإنجليزية للصف السادس</p>
   <div class="expedition-actions">
    <button type="button" class="primary" id="start">${any?'تابع رحلتك':'ابدأ رحلتك'}</button>
+   <a class="presentation-download" id="workshop-presentation" href="${online?'':'https://ass11mm13-hue.github.io/Dead-sea-english-grade6/'}docs/deliverables/dead-sea-unified-workshop-presentation.pptx" download>
+    <span class="workshop-screen-icon" aria-hidden="true"></span><span>عرض الباوربوينت</span>
+   </a>
    <a href="#journey-map-title">اكتشف الخريطة</a>
    <button type="button" class="hero-install" data-install-app><span class="install-icon" aria-hidden="true"></span>ثبّت التطبيق</button>
   </div>
@@ -2000,12 +2009,7 @@ function home(){
    <li><span class="journey-step-number" aria-hidden="true">2</span><span>تدرّب على النطق</span></li>
    <li><span class="journey-step-number" aria-hidden="true">3</span><span>جرّب التحدّي</span></li>
   </ol>
-  <div class="expedition-resources">
-   <a class="lesson-film-link" href="#lesson-explanation">▶ <span>شاهد شرح الدرس كاملًا</span></a>
-   <a class="presentation-download" id="workshop-presentation" href="${online?'':'https://ass11mm13-hue.github.io/Dead-sea-english-grade6/'}docs/deliverables/dead-sea-unified-workshop-presentation.pptx" download>
-    <span class="install-icon" aria-hidden="true"></span><span>عرض الباوربوينت</span>
-   </a>
-  </div>
+  <a class="lesson-film-link" href="#lesson-explanation">▶ <span>شاهد شرح الدرس كاملًا</span></a>
  </div>
  <div class="expedition-host">
   <img src="${lessonImage('asmaa-hero-portrait.webp',teacherPortrait)}" alt="" width="300" height="336">
