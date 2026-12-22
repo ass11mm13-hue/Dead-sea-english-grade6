@@ -1,4 +1,6 @@
 (() => {
+  if (location.protocol === 'file:' || document.documentElement.dataset.standalone) return;
+
   const slideTitles = [
     'زيارة إلى البحر الميت',
     'المشكلة التعليمية وفكرة المشروع',
@@ -131,12 +133,20 @@
     show(current);
   }
 
-  document.addEventListener('click', event => {
-    const link = event.target.closest('#workshop-presentation');
-    if (!link || location.protocol === 'file:' || document.documentElement.dataset.standalone) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+  const openFromLink = link => {
     downloadHref = link.href;
     openViewer(0);
+  };
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('#workshop-presentation');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openFromLink(link);
   });
+
+  if (new URLSearchParams(location.search).get('view') === 'slides') {
+    const link = $('workshop-presentation');
+    if (link) openFromLink(link);
+  }
 })();
