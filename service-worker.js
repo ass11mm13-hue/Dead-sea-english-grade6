@@ -1,4 +1,4 @@
-const cacheName = 'dead-sea-app-v5';
+const cacheName = 'dead-sea-app-v6';
 const mediaCacheName = 'dead-sea-lesson-media-v1';
 const scopeUrl = new URL(self.registration.scope);
 const homepage = new URL('./', scopeUrl).href;

@@ -1513,12 +1513,36 @@ html[data-standalone] [data-install-app] {
   background: #142f46;
 }
 
-.lesson-film-link {
-  display: inline-block;
+.expedition-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
   margin-block-start: 15px;
+}
+
+.lesson-film-link,
+.presentation-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: #174d70;
   font-weight: 700;
   text-underline-offset: 4px;
+}
+
+.presentation-download {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid #dbc59e;
+  border-radius: 10px;
+  background: #fff5e6;
+  color: #694526;
+  text-decoration: none;
+}
+
+.presentation-download:hover {
+  background: #fae9cc;
 }
 
 @media (max-width: 700px) {
@@ -1974,7 +1998,12 @@ function home(){
    <li><span class="journey-step-number" aria-hidden="true">2</span><span>تدرّب على النطق</span></li>
    <li><span class="journey-step-number" aria-hidden="true">3</span><span>جرّب التحدّي</span></li>
   </ol>
-  <a class="lesson-film-link" href="#lesson-explanation">▶ <span>شاهد شرح الدرس كاملًا</span></a>
+  <div class="expedition-resources">
+   <a class="lesson-film-link" href="#lesson-explanation">▶ <span>شاهد شرح الدرس كاملًا</span></a>
+   <a class="presentation-download" id="workshop-presentation" href="${online?'':'https://ass11mm13-hue.github.io/Dead-sea-english-grade6/'}docs/deliverables/dead-sea-workshop-presentation-site.pptx" download>
+    <span class="install-icon" aria-hidden="true"></span><span>عرض الباوربوينت</span>
+   </a>
+  </div>
  </div>
  <div class="expedition-host">
   <img src="${lessonImage('asmaa-hero-portrait.webp',teacherPortrait)}" alt="" width="300" height="336">
@@ -2636,6 +2665,7 @@ function pronunciation(){
  draw();
 }
 const englishCopy={
+ "عرض الباوربوينت":"PowerPoint presentation",
  "بدون إنترنت":"Offline",
  "الدرس بدون إنترنت":"Lesson offline",
  "نزّل الفيديوهات والترجمة على هذا الجهاز (حوالي 10 ميغابايت).":"Save the videos and captions to this device (about 10 MB).",
