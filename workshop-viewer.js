@@ -90,7 +90,8 @@
     const show = index => {
       current = Math.max(0, Math.min(index, lastSlide));
       img.alt = slideTitles[current];
-      img.src = `media/workshop-slides/slide-${current + 1}.webp`;
+      const imageVersion = current === 3 ? '?v=2' : '';
+      img.src = `media/workshop-slides/slide-${current + 1}.webp${imageVersion}`;
       $('workshop-count').textContent = `${current + 1} / ${slideTitles.length}`;
       links.hidden = current !== lastSlide;
       prev.disabled = current === 0;
